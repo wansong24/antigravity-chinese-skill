@@ -4,7 +4,7 @@ description: >-
   Installs, updates, diagnoses, self-heals, or restores Google Antigravity Chinese localization (UI + Chinese output rules while preserving native original Thinking) on macOS and Windows. Activate this skill when the user asks about Antigravity Chinese localization status, wants to install or update the Chinese patch, fix macOS launch crash after patching, or add new translation entries.
 ---
 
-# Antigravity 中文本地化诊断与管理技能 (v4.1.0)
+# Antigravity 中文本地化诊断与管理技能 (v4.3.0)
 
 本技能用于管理 Google Antigravity 客户端（macOS & Windows）界面汉化与全局中文输出规则插件。
 
@@ -34,3 +34,9 @@ node cli.js restore --no-kill
 - 编辑 `dict/zh-CN.json` 中的 `exact` 或 `patterns` 字段；
 - 严禁翻译品牌词（`Google`、`Antigravity`、`Gemini`、`Claude`）与技术缩写（`API`、`CLI`、`IDE`、`MCP`、`JSON`、`DOM`）；
 - 思考折叠框内部文本受 `core/i18n-runtime.js` 的 `isThinkingContentBoundary` 保护，保持模型原版思考不被静态词典替换。
+
+### 6. 强制发布规范（每次更新汉化必做）
+- **每次修改汉化脚本或补充新版本词条后，必须自动上传到 GitHub（`wansong24/antigravity-chinese-skill`）**：
+  1. 递增 `package.json`、`plugins/chinese-toolkit/plugin.json`、`README.md`、`SKILL.md` 及扩展版本号；
+  2. 在 `CHANGELOG.md` 顶部补充清晰的**中文版本更新说明**；
+  3. 执行 `git commit`、创建新版本 Annotated Tag（如 `v4.x.y`）、`git push origin main --tags`，并使用 `gh release create` 发布带有完整中文说明的 GitHub Release。
