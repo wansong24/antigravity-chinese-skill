@@ -2297,7 +2297,10 @@
   "Reconnecting...": "正在重新连接...",
   "Switch Instance": "切换实例",
   "Instances": "实例列表",
-  "Reload Host": "重新加载主机"
+  "Reload Host": "重新加载主机",
+  "Input Box": "输入框",
+  "Queued messages": "排队消息",
+  "Choose which key sends a message in the chat composer.": "选择在聊天输入框中用于发送消息的快捷键。"
 }
 
 

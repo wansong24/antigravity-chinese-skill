@@ -4191,7 +4191,6 @@
     "Failed to save token to ~/.env": "保存令牌至 ~/.env 失败",
     "Failed to render math": "渲染数学公式失败",
     "Failed to render diagram": "渲染图表失败",
-    "Loading instances...": "正在加载实例...",
     "No instances yet.": "暂无实例。",
     "Create a project first.": "请先创建一个项目。",
     "Show in Sidebar": "在侧边栏中显示",
@@ -4230,7 +4229,10 @@
     "Gemini 4 Argon Vs Claude Opus 5.5 Comparison": "Gemini 4 Argon 与 Claude Opus 5.5 对比",
     "Bypassing Google Phone Verification": "Google 账号注册手机验证处理",
     "Google Ultra 20X Family Sharing Allocation": "Google Ultra 20X 家庭共享额度分配",
-    "China Number Sending to 96831 Issue": "中国号码发送短信至 96831 失败排查"
+    "China Number Sending to 96831 Issue": "中国号码发送短信至 96831 失败排查",
+    "Input Box": "输入框",
+    "Queued messages": "排队消息",
+    "Choose which key sends a message in the chat composer.": "选择在聊天输入框中用于发送消息的快捷键。"
   },
   "patterns": [
     {

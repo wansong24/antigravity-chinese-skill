@@ -340,34 +340,59 @@ function patchUtilsFile(utilsFilePath, bundleFilePath) {
     const reg = new RegExp(`${markerStart}[\\s\\S]*?${markerEnd}\\n?`, 'g');
     content = content.replace(reg, '');
   }
-  const hookCode = `${markerStart}
+  const buildHookCode = (anchorLine) => `${markerStart}
     try {
-        const __agyInject = () => {
-            try {
-                const __fs = require('fs');
-                const __p = path_1.default.join(__dirname, 'agy-i18n-bundle.js');
-                if (__fs.existsSync(__p)) {
-                    const __code = __fs.readFileSync(__p, 'utf8');
-                    win.webContents.executeJavaScript(__code).catch(() => {});
-                    if (win.webContents.mainFrame && Array.isArray(win.webContents.mainFrame.framesInSubtree)) {
-                        for (const __frame of win.webContents.mainFrame.framesInSubtree) {
-                            if (__frame && typeof __frame.executeJavaScript === 'function') {
-                                __frame.executeJavaScript(__code).catch(() => {});
+        const __agyTargetWc = (typeof hubContents !== 'undefined' && hubContents)
+            ? hubContents
+            : (typeof getHubWebContents === 'function' ? getHubWebContents(win) : win.webContents);
+        if (__agyTargetWc && !__agyTargetWc.__agyI18nHooked) {
+            __agyTargetWc.__agyI18nHooked = true;
+            const __agyInject = () => {
+                try {
+                    if (__agyTargetWc.isDestroyed && __agyTargetWc.isDestroyed()) return;
+                    const __fs = require('fs');
+                    const __path = require('path');
+                    const __p = __path.join(__dirname, 'agy-i18n-bundle.js');
+                    if (__fs.existsSync(__p)) {
+                        const __code = __fs.readFileSync(__p, 'utf8');
+                        __agyTargetWc.executeJavaScript(__code).catch(() => {});
+                        if (__agyTargetWc.mainFrame && Array.isArray(__agyTargetWc.mainFrame.framesInSubtree)) {
+                            for (const __frame of __agyTargetWc.mainFrame.framesInSubtree) {
+                                if (__frame && typeof __frame.executeJavaScript === 'function') {
+                                    __frame.executeJavaScript(__code).catch(() => {});
+                                }
                             }
                         }
                     }
-                }
-            } catch (_) {}
-        };
-        win.webContents.on('dom-ready', __agyInject);
-        win.webContents.on('did-finish-load', __agyInject);
-        win.webContents.on('did-frame-finish-load', __agyInject);
+                } catch (_) {}
+            };
+            __agyTargetWc.on('dom-ready', __agyInject);
+            __agyTargetWc.on('did-finish-load', __agyInject);
+            __agyTargetWc.on('did-frame-finish-load', __agyInject);
+            __agyTargetWc.on('did-navigate-in-page', __agyInject);
+        }
     } catch (_) {}
     ${markerEnd}
-    void win.loadURL(url);`;
-  if (content.includes('void win.loadURL(url);')) {
-    content = content.replace('void win.loadURL(url);', hookCode);
+    ${anchorLine}`;
+
+  let patched = false;
+  const loadHubRegex = /void\s+loadHubWindowUrl\s*\(\s*win\s*,\s*url[^;]*\)\s*;/;
+  if (loadHubRegex.test(content)) {
+    content = content.replace(loadHubRegex, (m) => buildHookCode(m));
+    patched = true;
+  } else if (content.includes('void win.loadURL(url);')) {
+    content = content.replace('void win.loadURL(url);', buildHookCode('void win.loadURL(url);'));
+    patched = true;
+  } else if (content.includes('await win.loadURL(url);')) {
+    content = content.replace('await win.loadURL(url);', buildHookCode('await win.loadURL(url);'));
+    patched = true;
+  }
+
+  if (patched) {
     fs.writeFileSync(utilsFilePath, content, 'utf-8');
+    console.log('✅ 已注入主进程 Hub WebContents 汉化钩子 (dist/utils.js)');
+  } else {
+    console.warn('⚠️ 警告: 未在 dist/utils.js 中匹配到窗口加载挂钩点，请检查新版客户端代码结构！');
   }
 }
 
@@ -647,6 +672,11 @@ function patchIdeWizardFile(wizardFilePath) {
 function patchUpdaterFile(updaterFilePath) {
   if (!fs.existsSync(updaterFilePath)) return;
   let content = fs.readFileSync(updaterFilePath, 'utf-8');
+
+  // 幂等剥离旧版注入标记
+  content = content.replace(/\/\* __AGY_UPDATER_GUARD_START__ \*\/[\s\S]*?\/\* __AGY_UPDATER_GUARD_END__ \*\/\n?/g, '');
+  content = content.replace(/\n?\s*\/\* __AGY_AUTO_INSTALL_ON_DOWNLOAD__ \*\/[^\n]*/g, '');
+
   const replacements = [
     { from: "title: 'Check for Updates'", to: "title: '检查更新'" },
     { from: 'title: "Check for Updates"', to: 'title: "检查更新"' },
@@ -657,16 +687,82 @@ function patchUpdaterFile(updaterFilePath) {
     { from: 'MenuUpdateStep["CheckForUpdates"] = "Check for Updates"', to: 'MenuUpdateStep["CheckForUpdates"] = "检查更新"' },
     { from: 'MenuUpdateStep["CheckingForUpdates"] = "Checking for Updates..."', to: 'MenuUpdateStep["CheckingForUpdates"] = "正在检查更新..."' },
     { from: 'MenuUpdateStep["DownloadingUpdate"] = "Downloading Update..."', to: 'MenuUpdateStep["DownloadingUpdate"] = "正在下载更新..."' },
-    { from: 'MenuUpdateStep["RestartToUpdate"] = "Restart to Update"', to: 'MenuUpdateStep["RestartToUpdate"] = "重启以应用更新"' },
-    { from: 'electron_updater_1.autoUpdater.quitAndInstall();', to: 'electron_updater_1.autoUpdater.quitAndInstall(true, true);' }
+    { from: 'MenuUpdateStep["RestartToUpdate"] = "Restart to Update"', to: 'MenuUpdateStep["RestartToUpdate"] = "重启以应用更新"' }
   ];
   for (const r of replacements) {
     content = content.split(r.from).join(r.to);
   }
+
+  // 注入更新前守护自检：在 Windows 上确保后台汉化守护进程存活并写入更新中标记，
+  // 让 NSIS 静默安装但不抢先拉起未汉化客户端，由守护进程在 3 秒内原地汉化完再自动拉起中文版
+  const guardHelper = `/* __AGY_UPDATER_GUARD_START__ */
+function __agyPrepareGuardBeforeUpdate() {
+    try {
+        if (process.platform !== 'win32') return false;
+        const __fs = require('fs');
+        const __os = require('os');
+        const __path = require('path');
+        const __cfgDir = __path.join(__os.homedir(), '.gemini', 'config');
+        const __guardMarker = __path.join(__cfgDir, '.antigravity_chinese_guard.json');
+        const __guardVbs = __path.join(__cfgDir, 'AntigravityChineseGuard.vbs');
+        const __pidFile = __path.join(__cfgDir, '.antigravity_chinese_guard.pid');
+        const __updatingFile = __path.join(__cfgDir, '.antigravity_updating.json');
+        if (!__fs.existsSync(__guardMarker) || !__fs.existsSync(__guardVbs)) return false;
+        let __guardAlive = false;
+        if (__fs.existsSync(__pidFile)) {
+            try {
+                const __pid = parseInt(__fs.readFileSync(__pidFile, 'utf8').trim(), 10);
+                if (__pid > 0) {
+                    process.kill(__pid, 0);
+                    __guardAlive = true;
+                }
+            } catch (_) {}
+        }
+        if (!__guardAlive) {
+            try {
+                const __c = (0, child_process_1.spawn)('wscript.exe', [__guardVbs], {
+                    detached: true,
+                    stdio: 'ignore',
+                    windowsHide: true,
+                });
+                __c.unref();
+                __guardAlive = true;
+            } catch (_) {}
+        }
+        if (__guardAlive) {
+            try {
+                __fs.writeFileSync(__updatingFile, JSON.stringify({ startedAt: Date.now(), fromVersion: electron_1.app.getVersion() }), 'utf8');
+            } catch (_) {}
+        }
+        return __guardAlive;
+    } catch (_) {
+        return false;
+    }
+}
+/* __AGY_UPDATER_GUARD_END__ */
+`;
+
+  if (content.includes('async function quitAndInstall(')) {
+    content = content.replace('async function quitAndInstall(', guardHelper + 'async function quitAndInstall(');
+  } else if (content.includes('function quitAndInstall(')) {
+    content = content.replace('function quitAndInstall(', guardHelper + 'function quitAndInstall(');
+  } else {
+    content = guardHelper + content;
+  }
+
+  // 接管 quitAndInstall：守护进程就绪时传 (true, false) 抑制 NSIS 抢先拉起未汉化进程；未安装守护时自动回退官方默认行为
+  content = content.split('electron_updater_1.autoUpdater.quitAndInstall(isSilent, true);').join(
+    'const __agyDeferLaunch = __agyPrepareGuardBeforeUpdate(); electron_updater_1.autoUpdater.quitAndInstall(__agyDeferLaunch ? true : isSilent, !__agyDeferLaunch);'
+  );
+  content = content.split('electron_updater_1.autoUpdater.quitAndInstall();').join(
+    'const __agyDeferLaunch = __agyPrepareGuardBeforeUpdate(); electron_updater_1.autoUpdater.quitAndInstall(__agyDeferLaunch ? true : true, !__agyDeferLaunch);'
+  );
+
+  // 下载完成后统一走 quitAndInstall(true)（先优雅停止 language_server 再触发静默更新 + 自动汉化重开）
   if (!content.includes('__AGY_AUTO_INSTALL_ON_DOWNLOAD__')) {
     content = content.replace(
       'updateMenuState(MenuUpdateStep.RestartToUpdate);',
-      'updateMenuState(MenuUpdateStep.RestartToUpdate);\n        /* __AGY_AUTO_INSTALL_ON_DOWNLOAD__ */ setTimeout(() => { try { electron_updater_1.autoUpdater.quitAndInstall(true, true); } catch (_) {} }, 15000);'
+      'updateMenuState(MenuUpdateStep.RestartToUpdate);\n        /* __AGY_AUTO_INSTALL_ON_DOWNLOAD__ */ setTimeout(() => { try { void quitAndInstall(true); } catch (_) {} }, 15000);'
     );
   }
   fs.writeFileSync(updaterFilePath, content, 'utf-8');
@@ -867,11 +963,13 @@ function install(customPath) {
     }
     const asarJs = path.join(__dirname, 'node_modules', '@electron', 'asar', 'bin', 'asar.js');
     const asarBin = path.join(__dirname, 'node_modules', '.bin', os.platform() === 'win32' ? 'asar.cmd' : 'asar');
+    const siblingNpx = path.join(path.dirname(process.execPath), os.platform() === 'win32' ? 'npx.cmd' : 'npx');
+    const npxBin = fs.existsSync(siblingNpx) ? `"${siblingNpx}"` : 'npx';
     const extractCmd = fs.existsSync(asarJs)
       ? `"${process.execPath}" "${asarJs}" extract "${extractSource}" "${tempExtractDir}"`
       : fs.existsSync(asarBin)
         ? `"${asarBin}" extract "${extractSource}" "${tempExtractDir}"`
-        : `npx -y @electron/asar@3.2.14 extract "${extractSource}" "${tempExtractDir}"`;
+        : `${npxBin} -y @electron/asar@3.2.14 extract "${extractSource}" "${tempExtractDir}"`;
     execSync(extractCmd, { stdio: 'inherit', env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
     if (fs.existsSync(bakUnpackedLink)) {
       try { fs.unlinkSync(bakUnpackedLink); } catch (_) {}
@@ -954,13 +1052,15 @@ function install(customPath) {
   try {
     const asarJs = path.join(__dirname, 'node_modules', '@electron', 'asar', 'bin', 'asar.js');
     const asarBin = path.join(__dirname, 'node_modules', '.bin', os.platform() === 'win32' ? 'asar.cmd' : 'asar');
+    const siblingNpx = path.join(path.dirname(process.execPath), os.platform() === 'win32' ? 'npx.cmd' : 'npx');
+    const npxBin = fs.existsSync(siblingNpx) ? `"${siblingNpx}"` : 'npx';
     const unpackedMcp = path.join(resourcesDir, 'app.asar.unpacked', 'node_modules', 'chrome-devtools-mcp');
     const unpackFlag = fs.existsSync(unpackedMcp) ? ' --unpack-dir "node_modules/chrome-devtools-mcp"' : '';
     const packCmd = fs.existsSync(asarJs)
       ? `"${process.execPath}" "${asarJs}" pack "${tempExtractDir}" "${tempNewAsar}"${unpackFlag}`
       : fs.existsSync(asarBin)
         ? `"${asarBin}" pack "${tempExtractDir}" "${tempNewAsar}"${unpackFlag}`
-        : `npx -y @electron/asar@3.2.14 pack "${tempExtractDir}" "${tempNewAsar}"${unpackFlag}`;
+        : `${npxBin} -y @electron/asar@3.2.14 pack "${tempExtractDir}" "${tempNewAsar}"${unpackFlag}`;
     execSync(packCmd, { stdio: 'inherit', env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
     if (fs.existsSync(tempNewAsar + '.unpacked')) {
       fs.rmSync(tempNewAsar + '.unpacked', { recursive: true, force: true });
@@ -1014,6 +1114,10 @@ function install(customPath) {
         const stagedAsar = path.join(resourcesDir, 'app.asar.staged');
         if (fs.existsSync(stagedAsar)) fs.rmSync(stagedAsar, { force: true });
         fs.renameSync(tempNewAsar, stagedAsar);
+        try {
+          const sourceFp = getAsarFingerprint(extractSource) || currentFp || '';
+          if (sourceFp) fs.writeFileSync(stagedAsar + '.source-fp', String(sourceFp), 'utf8');
+        } catch (_) {}
         if (fs.existsSync(tempExtractDir)) fs.rmSync(tempExtractDir, { recursive: true, force: true });
 
         patchLanguageServerBinary(resourcesDir, false);
@@ -1044,6 +1148,10 @@ function install(customPath) {
     const residualStagedAsar = path.join(resourcesDir, 'app.asar.staged');
     if (fs.existsSync(residualStagedAsar)) {
       try { fs.rmSync(residualStagedAsar, { force: true }); } catch (_) {}
+    }
+    const residualStagedFp = residualStagedAsar + '.source-fp';
+    if (fs.existsSync(residualStagedFp)) {
+      try { fs.rmSync(residualStagedFp, { force: true }); } catch (_) {}
     }
 
     patchLanguageServerBinary(resourcesDir, false);
@@ -1784,10 +1892,20 @@ function getGuardPidFilePath() {
   return path.join(os.homedir(), '.gemini', 'config', '.antigravity_chinese_guard.pid');
 }
 
+function getUpdatingFlagPath() {
+  return path.join(os.homedir(), '.gemini', 'config', '.antigravity_updating.json');
+}
+
+function getGuardLogPath() {
+  return path.join(os.homedir(), '.gemini', 'config', 'antigravity-chinese-guard.log');
+}
+
 function stopDetachedStagedApplier(resourcesDir) {
   try {
     const globalGuardPath = getPersistentGuardFilePath();
     if (fs.existsSync(globalGuardPath)) fs.rmSync(globalGuardPath, { force: true });
+    const updatingFlagPath = getUpdatingFlagPath();
+    if (fs.existsSync(updatingFlagPath)) fs.rmSync(updatingFlagPath, { force: true });
     const pidFile = getGuardPidFilePath();
     if (fs.existsSync(pidFile)) {
       try {
@@ -1903,21 +2021,87 @@ function applyStagedWhenUnlocked(customPath) {
   const appRootDir = path.dirname(resourcesDir);
   const appExePath = path.join(appRootDir, 'Antigravity.exe');
   const stagedAsar = path.join(resourcesDir, 'app.asar.staged');
+  const stagedSourceFpPath = stagedAsar + '.source-fp';
+  const backupFpPath = path.join(resourcesDir, 'app.asar.bak.fingerprint');
   const swapOldAsar = path.join(resourcesDir, 'app.asar.swap-old');
   const metaPath = path.join(resourcesDir, '.antigravity_chinese_meta.json');
   const guardPath = path.join(resourcesDir, '.antigravity_chinese_guard.json');
   const globalGuardPath = getPersistentGuardFilePath();
+  const updatingFlagPath = getUpdatingFlagPath();
+  const guardLogPath = getGuardLogPath();
   const lsPath = getLanguageServerPath(resourcesDir);
   const stagedLs = lsPath ? lsPath + '.staged' : null;
   const swapOldLs = lsPath ? lsPath + '.swap-old' : null;
+
+  function writeGuardLog(msg) {
+    try {
+      if (fs.existsSync(guardLogPath) && fs.statSync(guardLogPath).size > 200 * 1024) {
+        fs.writeFileSync(guardLogPath, '', 'utf8');
+      }
+      fs.appendFileSync(guardLogPath, `[${new Date().toISOString()}] ${msg}\n`, 'utf8');
+    } catch (_) {}
+  }
 
   function isUpdaterInstallerRunning() {
     if (os.platform() !== 'win32') return false;
     try {
       const out = execSync('tasklist /NH', { encoding: 'utf-8', windowsHide: true }).toLowerCase();
-      return out.includes('installer.exe') || out.includes('antigravity-x64.exe') || out.includes('uninstall antigravity.exe');
+      return (
+        out.includes('installer.exe') ||
+        out.includes('antigravity-x64.exe') ||
+        out.includes('antigravity-arm64.exe') ||
+        out.includes('antigravity-setup') ||
+        out.includes('uninstall antigravity.exe') ||
+        out.includes('elevate.exe')
+      );
     } catch (_) {
       return false;
+    }
+  }
+
+  function isUpdateFlagActive() {
+    if (!fs.existsSync(updatingFlagPath)) return false;
+    try {
+      const data = JSON.parse(fs.readFileSync(updatingFlagPath, 'utf8'));
+      if (data && data.startedAt && (Date.now() - data.startedAt < 180000)) {
+        return true;
+      }
+      fs.rmSync(updatingFlagPath, { force: true });
+    } catch (_) {}
+    return false;
+  }
+
+  function clearUpdateFlag() {
+    try {
+      if (fs.existsSync(updatingFlagPath)) fs.rmSync(updatingFlagPath, { force: true });
+    } catch (_) {}
+  }
+
+  function readStagedSourceFp() {
+    try {
+      if (fs.existsSync(stagedSourceFpPath)) {
+        const fp = fs.readFileSync(stagedSourceFpPath, 'utf8').trim();
+        if (fp) return fp;
+      }
+      if (fs.existsSync(backupFpPath)) {
+        const fp = fs.readFileSync(backupFpPath, 'utf8').trim();
+        if (fp) return fp;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function getAntigravityMaxProcessAgeMs() {
+    if (os.platform() !== 'win32') return null;
+    try {
+      const out = execSync(
+        `powershell -NoProfile -WindowStyle Hidden -Command "$p = Get-CimInstance Win32_Process -Filter \\"Name = 'Antigravity.exe'\\" | Sort-Object CreationDate | Select-Object -First 1; if ($p) { [int64]((Get-Date) - $p.CreationDate).TotalMilliseconds }"`,
+        { encoding: 'utf-8', windowsHide: true, timeout: 4000 }
+      ).trim();
+      const ms = parseInt(out, 10);
+      return isNaN(ms) ? null : ms;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -1932,15 +2116,50 @@ function applyStagedWhenUnlocked(customPath) {
         windowsHide: false
       });
       child.unref();
+      writeGuardLog('Launched Antigravity.exe');
     } catch (_) {}
+  }
+
+  let cachedAsarKey = '';
+  let cachedAsarState = { patched: false, fp: null };
+  function getCachedAsarState() {
+    try {
+      if (!fs.existsSync(asarPath)) {
+        cachedAsarKey = '';
+        cachedAsarState = { patched: false, fp: null };
+        return cachedAsarState;
+      }
+      const st = fs.statSync(asarPath);
+      const metaMtime = fs.existsSync(metaPath) ? fs.statSync(metaPath).mtimeMs : 0;
+      const key = `${st.size}:${st.mtimeMs}:${metaMtime}`;
+      if (key !== cachedAsarKey) {
+        cachedAsarKey = key;
+        cachedAsarState = {
+          patched: isAsarPatched(asarPath),
+          fp: getAsarFingerprint(asarPath)
+        };
+      }
+      return cachedAsarState;
+    } catch (_) {
+      return { patched: false, fp: null };
+    }
   }
 
   let ticks = 0;
   let checkingCdp = false;
   let rebuildingUpdate = false;
+  let rebuildFailures = 0;
+  let lastRebuildAttemptTs = 0;
+  let lastAsarSize = -1;
+  let asarStableTicks = 0;
+  let sawInstallerRunAt = 0;
+  let restartedForFp = null;
+  let postUpdateRestarting = false;
   let missingClientCount = 0;
   let wasUpdating = false;
   let lastAutoLaunchTs = 0;
+  writeGuardLog(`Guard daemon started (PID=${process.pid})`);
+
   // 启动时立即执行一次中文热注入修复
   checkingCdp = true;
   hotInjectViaCdp('install', true).catch(() => {}).finally(() => {
@@ -1949,6 +2168,7 @@ function applyStagedWhenUnlocked(customPath) {
 
   const timer = setInterval(() => {
     ticks++;
+    const now = Date.now();
     const hasStagedAsar = fs.existsSync(stagedAsar);
     const hasStagedLs = stagedLs && fs.existsSync(stagedLs);
     const hasGuard = fs.existsSync(globalGuardPath) || fs.existsSync(guardPath) || fs.existsSync(metaPath);
@@ -1959,20 +2179,61 @@ function applyStagedWhenUnlocked(customPath) {
       process.exit(0);
     }
 
-    // 若官方刚完成自动升级（app.asar 修改时间比旧的 staged 更新且未打补丁），丢弃旧版本 staged 以防覆盖新版本
-    if (hasStagedAsar && fs.existsSync(asarPath)) {
-      try {
-        const asarMtime = fs.statSync(asarPath).mtimeMs;
-        const stagedMtime = fs.statSync(stagedAsar).mtimeMs;
-        if (asarMtime > stagedMtime + 5000 && !isAsarPatched(asarPath)) {
-          fs.rmSync(stagedAsar, { force: true });
-          if (hasStagedLs && stagedLs) fs.rmSync(stagedLs, { force: true });
-          return;
-        }
-      } catch (_) {}
+    const updateFlagActive = isUpdateFlagActive();
+    if (updateFlagActive) {
+      wasUpdating = true;
+      if (sawInstallerRunAt === 0) sawInstallerRunAt = now;
     }
 
-    // 直接尝试原子重命名（零子进程开销）：若客户端正在运行则底层毫秒级返回 EBUSY/EPERM，绝不误退出
+    // 在更新期间或检测到未汉化时每 500ms 监测安装器，空闲时每 2 秒监测一次以降低开销
+    const asarExists = fs.existsSync(asarPath);
+    if (asarExists) {
+      try {
+        const curSize = fs.statSync(asarPath).size;
+        if (curSize > 1024 * 1024 && curSize === lastAsarSize) {
+          asarStableTicks++;
+        } else {
+          lastAsarSize = curSize;
+          asarStableTicks = 0;
+          cachedAsarKey = '';
+        }
+      } catch (_) {
+        lastAsarSize = -1;
+        asarStableTicks = 0;
+      }
+    } else {
+      lastAsarSize = -1;
+      asarStableTicks = 0;
+      cachedAsarKey = '';
+    }
+
+    const asarState = getCachedAsarState();
+    const shouldCheckInstaller = wasUpdating || updateFlagActive || !asarState.patched || (ticks % 4 === 0);
+    const installerRunning = shouldCheckInstaller ? isUpdaterInstallerRunning() : false;
+    if (installerRunning) {
+      wasUpdating = true;
+      sawInstallerRunAt = now;
+      asarStableTicks = 0;
+      lastAsarSize = -1;
+      cachedAsarKey = '';
+      return;
+    }
+
+    // 基于官方原版指纹判断 staged 是否过期（不依赖 NSIS 保留的旧构建时间戳 mtime）
+    if (hasStagedAsar && asarExists && !asarState.patched && asarStableTicks >= 2) {
+      const stagedSourceFp = readStagedSourceFp();
+      if (stagedSourceFp && asarState.fp && asarState.fp !== stagedSourceFp) {
+        try {
+          fs.rmSync(stagedAsar, { force: true });
+          if (fs.existsSync(stagedSourceFpPath)) fs.rmSync(stagedSourceFpPath, { force: true });
+          if (hasStagedLs && stagedLs) fs.rmSync(stagedLs, { force: true });
+          writeGuardLog(`Discarded stale app.asar.staged (stagedSourceFp=${stagedSourceFp}, curFp=${asarState.fp})`);
+        } catch (_) {}
+        return;
+      }
+    }
+
+    // 阶段 A：若存在预构建包 app.asar.staged，尝试原子替换；若客户端未运行则立刻生效并拉起中文版
     if (hasStagedAsar) {
       let swapped = false;
       try {
@@ -1985,33 +2246,109 @@ function applyStagedWhenUnlocked(customPath) {
         if (fs.existsSync(swapOldAsar)) {
           try { fs.rmSync(swapOldAsar, { force: true }); } catch (_) {}
         }
+        if (fs.existsSync(stagedSourceFpPath)) {
+          try { fs.rmSync(stagedSourceFpPath, { force: true }); } catch (_) {}
+        }
         const newFp = getAsarFingerprint(asarPath);
         fs.writeFileSync(metaPath, JSON.stringify({ patched: true, patchedFingerprint: newFp, timestamp: Date.now() }, null, 2), 'utf8');
+        cachedAsarKey = '';
+        rebuildFailures = 0;
+        clearUpdateFlag();
         if (os.platform() === 'darwin') {
           syncMacAsarIntegrityAndSign(asarPath);
+        }
+        writeGuardLog(`Swapped app.asar.staged into app.asar successfully (fp=${newFp})`);
+        if (os.platform() === 'win32' && !isProcessRunning()) {
+          wasUpdating = false;
+          missingClientCount = 0;
+          lastAutoLaunchTs = Date.now();
+          ensureAntigravityRunning();
         }
       } catch (_) {
         if (swapped && !fs.existsSync(asarPath) && fs.existsSync(swapOldAsar)) {
           try { fs.renameSync(swapOldAsar, asarPath); } catch (_) {}
         }
-      }
-    } else if (ticks % 10 === 0 && !rebuildingUpdate && fs.existsSync(asarPath) && !isAsarPatched(asarPath) && !isUpdaterInstallerRunning()) {
-      // 官方自动更新覆盖了 resources 目录且安装器已释放文件（修改时间稳定超过 8 秒）后，后台自动静默重打补丁
-      try {
-        const ageMs = Date.now() - fs.statSync(asarPath).mtimeMs;
-        if (ageMs > 8000) {
-          rebuildingUpdate = true;
-          patchLanguageServerBinary(resourcesDir, false);
-          const { spawn } = require('child_process');
-          const child = spawn(process.execPath, [__filename, 'install', '--no-kill', '--from-daemon'], {
-            stdio: 'ignore',
-            windowsHide: true
-          });
-          child.on('exit', () => { rebuildingUpdate = false; });
-          child.on('error', () => { rebuildingUpdate = false; });
+        // 兜底自动生效：若刚观测到官方安装器运行并抢先启动了未汉化的全新进程（进程存活 < 120s），
+        // 且对应新版本的 app.asar.staged 刚刚构建完成，则自动重启一次该未汉化进程以完成无感中文切换
+        if (
+          os.platform() === 'win32' &&
+          !postUpdateRestarting &&
+          !asarState.patched &&
+          sawInstallerRunAt > 0 &&
+          (now - sawInstallerRunAt < 180000) &&
+          asarState.fp &&
+          restartedForFp !== asarState.fp
+        ) {
+          const stagedSourceFp = readStagedSourceFp();
+          if (stagedSourceFp && stagedSourceFp === asarState.fp) {
+            const procAgeMs = getAntigravityMaxProcessAgeMs();
+            if (procAgeMs !== null && procAgeMs < 120000) {
+              restartedForFp = asarState.fp;
+              postUpdateRestarting = true;
+              writeGuardLog(`Post-update fallback: closing freshly updated unpatched Antigravity (age=${procAgeMs}ms) to apply Chinese patch`);
+              try {
+                execSync('taskkill /IM Antigravity.exe', { stdio: 'ignore', windowsHide: true });
+              } catch (_) {}
+              setTimeout(() => {
+                try {
+                  if (isProcessRunning() && fs.existsSync(stagedAsar)) {
+                    execSync('taskkill /F /IM Antigravity.exe', { stdio: 'ignore', windowsHide: true });
+                  }
+                } catch (_) {}
+                setTimeout(() => { postUpdateRestarting = false; }, 5000);
+              }, 2500);
+            }
+          }
         }
+      }
+    } else if (
+      !rebuildingUpdate &&
+      asarExists &&
+      asarStableTicks >= 3 &&
+      !asarState.patched &&
+      rebuildFailures < 3 &&
+      (now - lastRebuildAttemptTs > 5000)
+    ) {
+      // 阶段 B：官方更新覆盖了 app.asar 且安装器已释放文件（大小稳定 >= 1.5s），立即后台静默重打补丁
+      try {
+        rebuildingUpdate = true;
+        lastRebuildAttemptTs = now;
+        writeGuardLog(`Detected unpatched app.asar (fp=${asarState.fp}), starting auto-repatch...`);
+        patchLanguageServerBinary(resourcesDir, false);
+        const { spawn } = require('child_process');
+        const child = spawn(process.execPath, [__filename, 'install', '--no-kill', '--from-daemon'], {
+          stdio: 'ignore',
+          windowsHide: true
+        });
+        child.on('exit', (code) => {
+          rebuildingUpdate = false;
+          cachedAsarKey = '';
+          const afterState = getCachedAsarState();
+          if (code === 0 && afterState.patched) {
+            rebuildFailures = 0;
+            wasUpdating = false;
+            clearUpdateFlag();
+            writeGuardLog(`Auto-repatch succeeded in-place (fp=${afterState.fp})`);
+            if (os.platform() === 'win32' && !isProcessRunning()) {
+              missingClientCount = 0;
+              lastAutoLaunchTs = Date.now();
+              ensureAntigravityRunning();
+            }
+          } else if (code === 0 && fs.existsSync(stagedAsar)) {
+            rebuildFailures = 0;
+            writeGuardLog('Auto-repatch generated app.asar.staged while client is running');
+          } else {
+            rebuildFailures++;
+            writeGuardLog(`Auto-repatch exited with code=${code}, failures=${rebuildFailures}`);
+          }
+        });
+        child.on('error', () => {
+          rebuildingUpdate = false;
+          rebuildFailures++;
+        });
       } catch (_) {
         rebuildingUpdate = false;
+        rebuildFailures++;
       }
     }
 
@@ -2040,28 +2377,37 @@ function applyStagedWhenUnlocked(customPath) {
       }
     }
 
-    // 开机自启与自动更新后自动重开守护（开机第 1 秒及随后每 3 秒检测一次）
+    // 阶段 C：开机自启与更新后自动重开守护 —— 严格等待汉化完成后再拉起客户端，绝不抢先启动未汉化英文版！
     if (ticks === 2 || ticks % 6 === 0) {
-      const now = Date.now();
       if (isProcessRunning()) {
         missingClientCount = 0;
-        wasUpdating = false;
-      } else if (isUpdaterInstallerRunning()) {
-        wasUpdating = true;
-        missingClientCount = 1;
-      } else {
-        missingClientCount++;
-        // 开机首次检测、更新安装器刚结束、或连续 2 次（约 6 秒）未运行时，自动拉起 Antigravity 客户端
-        if ((ticks === 2 || wasUpdating || missingClientCount >= 2) && (now - lastAutoLaunchTs > 10000)) {
-          lastAutoLaunchTs = now;
+        if (asarState.patched) {
           wasUpdating = false;
+          clearUpdateFlag();
+        }
+      } else {
+        const waitingForPatch =
+          rebuildingUpdate ||
+          fs.existsSync(stagedAsar) ||
+          (asarExists && !asarState.patched && rebuildFailures < 3);
+
+        if (waitingForPatch) {
           missingClientCount = 0;
-          ensureAntigravityRunning();
+        } else {
+          missingClientCount++;
+          const launchReadyAfterUpdate = (wasUpdating || updateFlagActive) && asarState.patched;
+          if ((ticks === 2 || launchReadyAfterUpdate || missingClientCount >= 2) && (now - lastAutoLaunchTs > 10000)) {
+            lastAutoLaunchTs = now;
+            wasUpdating = false;
+            missingClientCount = 0;
+            clearUpdateFlag();
+            ensureAntigravityRunning();
+          }
         }
       }
     }
 
-    // 常驻每 1.5 秒巡检一次：无论是否关闭过客户端、无论服务重启或官方升级多少次，一旦发现页面出现英文立即毫秒级热注入中文
+    // 常驻每 1.5 秒巡检一次：兼容支持调试端口的场景进行实时热补丁检测
     if (ticks % 3 === 0 && !checkingCdp) {
       checkingCdp = true;
       hotInjectViaCdp('install', true).catch(() => {}).finally(() => {
@@ -2251,6 +2597,8 @@ module.exports = {
   patchTrayFile,
   patchWslFile,
   patchIpcHandlersFile,
+  patchUpdaterFile,
+  patchUtilsFile,
   confirmCloseClient,
   closeAntigravitySafely,
   isProtectedEnvironment,
