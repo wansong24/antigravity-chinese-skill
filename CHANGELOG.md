@@ -1,5 +1,15 @@
 # 版本更新日志 (Changelog)
 
+## v4.4.0 (2026-12-01)
+
+### ✨ 新增功能与版本适配 (Features & Compatibility)
+- **全面适配 Antigravity `2.37.0` 最新版本（新增 20 条专属中文词条）**：
+  - 完整汉化 `2.37.0` 新增的 **对话内配置/编辑远程自动化**（`Set up remote automation in chat` / `Edit in chat`）、**消息引用块与线程链接复制**（`Quoted message` / `Copy thread link` / `Remove your reaction`）、**沙盒预览异常提示**（`Sandbox is not running` / `Too many queued sandbox preview requests`）以及 **AI 订阅额度与方案提示**（`Starter Quota` / `Higher limits on AI Pro` / `Upgrade to AI Ultra`）；
+  - 实测确认 `2.37.0` 的 `dist/utils.js` (`AGY-I18N-UTILS`) 与 `dist/main.js` (`AGY-I18N-MAIN-WC`) 双重主进程注入钩子 100% 命中，且 macOS 固定开发者证书重签与 `TCC` 权限跨版本无损保留。
+- **同步更新远程控制网页扩展（`browser-extension/antigravity-remote-zh-extension.zip`）与油猴脚本至 `v4.4.0`**。
+
+---
+
 ## v4.3.0 (2026-11-30)
 
 ### ✨ 新增功能与跨版本适配 (Features & Compatibility)
