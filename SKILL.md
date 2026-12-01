@@ -4,11 +4,11 @@ description: >-
   Installs, updates, diagnoses, self-heals, or restores Google Antigravity Chinese localization (UI + Chinese output rules while preserving native original Thinking) on macOS and Windows. Activate this skill when the user asks to localize Antigravity into Chinese, update the Chinese patch or dictionary, check localization status, fix macOS launch crash after patching, or restore the official English client.
 ---
 
-# Antigravity 全生态中文本地化技能 (Antigravity Chinese Localization Skill v4.1.0)
+# Antigravity 全生态中文本地化技能 (Antigravity Chinese Localization Skill v4.4.0)
 
 本技能支持在 **macOS** 与 **Windows** 双平台上对 Google Antigravity 桌面客户端、VS Code 扩展及全局智能体规则执行一键汉化、热挂载更新、状态诊断、自愈启动与无损还原。
 
-## 核心设计原则 (v4.1.0)
+## 核心设计原则 (v4.4.0)
 1. **原版思考 + 全中文输出**：
    - 客户端 UI 层通过 `isThinkingContentBoundary` 保护思考折叠框（`[data-testid="thinking-collapsible-trigger"]` 旁的 `div[role="group"]`），仅汉化按钮标题（`思考中...` / `已思考 XX 秒`），**100% 保持内部原生思考过程（Thinking）不被词典逐词硬翻**。
    - 全局插件规则 [`plugins/chinese-toolkit/rules/AGENTS.md`](./plugins/chinese-toolkit/rules/AGENTS.md) 保持模型内部推理（`Thinking / CoT`）原生自然状态，同时锁定所有正式回复、实施计划（`Implementation Plan`）、总结报告（`Walkthrough`）及工具调用状态（`toolAction / toolSummary`）全程使用简体中文。

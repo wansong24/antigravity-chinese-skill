@@ -273,7 +273,7 @@ function buildRemoteWebExtension() {
     const manifest = {
       manifest_version: 3,
       name: 'Antigravity Chinese Localization (远程访问与网页端中文汉化)',
-      version: '4.2.0',
+      version: '4.4.0',
       description: '为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供实时简体中文汉化',
       content_scripts: [
         {
@@ -306,7 +306,7 @@ function buildRemoteWebExtension() {
       '// ==UserScript==',
       '// @name         Antigravity 远程访问中文汉化 (Remote Control Chinese Localization)',
       '// @namespace    https://github.com/wansong24/antigravity-chinese-skill',
-      '// @version      4.2.0',
+      '// @version      4.4.0',
       '// @description  为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供全自动简体中文汉化',
       '// @author       wansong24',
       '// @match        https://antigravity.google.com/*',
@@ -376,7 +376,7 @@ function patchUtilsFile(utilsFilePath, bundleFilePath) {
     ${anchorLine}`;
 
   let patched = false;
-  const loadHubRegex = /void\s+loadHubWindowUrl\s*\(\s*win\s*,\s*url[^;]*\)\s*;/;
+  const loadHubRegex = /void\s+loadHubWindowUrl\s*\(\s*win\b[^;]*\)\s*;/;
   if (loadHubRegex.test(content)) {
     content = content.replace(loadHubRegex, (m) => buildHookCode(m));
     patched = true;
@@ -793,6 +793,40 @@ function patchMainFile(mainFilePath) {
   content = content.replace(/title:\s*['"]WSL distro not found['"]/g, "title: '未找到 WSL 发行版'");
   content = content.replace(/['"]WSL distro not found['"]/g, "'未找到 WSL 发行版'");
   content = content.replace(/['"]Antigravity opened on Windows instead\.['"]/g, "'Antigravity 已改为在 Windows 本地打开。'");
+
+  // 5. 通用跨版本主进程兜底注入（捕获所有本地 Hub 窗口与远程视图，不依赖 utils.js 具体函数签名）
+  const mainHookStart = '// --- AGY-I18N-MAIN-WC-START ---';
+  const mainHookEnd = '// --- AGY-I18N-MAIN-WC-END ---';
+  if (content.includes(mainHookStart)) {
+    content = content.replace(new RegExp(`\\n?${mainHookStart}[\\s\\S]*?${mainHookEnd}\\n?`, 'g'), '');
+  }
+  content += `\n${mainHookStart}
+try {
+    if (typeof electron_1 !== 'undefined' && electron_1.app && typeof electron_1.app.on === 'function') {
+        electron_1.app.on('web-contents-created', (_ev, __wc) => {
+            try {
+                if (!__wc || typeof __wc.on !== 'function') return;
+                const __agyInjectWc = () => {
+                    try {
+                        if (__wc.isDestroyed && __wc.isDestroyed()) return;
+                        const __u = String((__wc.getURL && __wc.getURL()) || '');
+                        if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost)(:\\d+)?(\\/|$)|^https:\\/\\/([^/]*\\.)?(antigravity\\.google(\\.com)?|usercontent\\.goog|jetski\\.corp\\.google\\.com)(\\/|$)/i.test(__u)) return;
+                        const __fs = require('fs');
+                        const __path = require('path');
+                        const __p = __path.join(__dirname, 'agy-i18n-bundle.js');
+                        if (__fs.existsSync(__p)) {
+                            const __code = __fs.readFileSync(__p, 'utf8');
+                            __wc.executeJavaScript(__code).catch(() => {});
+                        }
+                    } catch (_) {}
+                };
+                __wc.on('dom-ready', __agyInjectWc);
+                __wc.on('did-finish-load', __agyInjectWc);
+            } catch (_) {}
+        });
+    }
+} catch (_) {}
+${mainHookEnd}\n`;
 
   fs.writeFileSync(mainFilePath, content, 'utf-8');
 }

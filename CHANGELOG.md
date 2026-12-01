@@ -1,5 +1,31 @@
 # 版本更新日志 (Changelog)
 
+## v4.4.0 (2026-12-01)
+
+### ✨ 新增功能与版本适配 (Features & Compatibility)
+- **全面适配 Antigravity `2.37.0` 最新版本（新增 20 条专属中文词条）**：
+  - 完整汉化 `2.37.0` 新增的 **对话内配置/编辑远程自动化**（`Set up remote automation in chat` / `Edit in chat`）、**消息引用块与线程链接复制**（`Quoted message` / `Copy thread link` / `Remove your reaction`）、**沙盒预览异常提示**（`Sandbox is not running` / `Too many queued sandbox preview requests`）以及 **AI 订阅额度与方案提示**（`Starter Quota` / `Higher limits on AI Pro` / `Upgrade to AI Ultra`）；
+  - 实测确认 `2.37.0` 的 `dist/utils.js` (`AGY-I18N-UTILS`) 与 `dist/main.js` (`AGY-I18N-MAIN-WC`) 双重主进程注入钩子 100% 命中，且 macOS 固定开发者证书重签与 `TCC` 权限跨版本无损保留。
+- **同步更新远程控制网页扩展（`browser-extension/antigravity-remote-zh-extension.zip`）与油猴脚本至 `v4.4.0`**。
+
+---
+
+## v4.3.0 (2026-11-30)
+
+### ✨ 新增功能与跨版本适配 (Features & Compatibility)
+- **全面适配 Antigravity `2.32.x` ~ `2.36.0` 主进程底层架构重构（彻底解决 `2.34.0+` 掉汉化问题）**：
+  - 升级 [`cli.js`](./cli.js) 的 `patchUtilsFile`，完整兼容 `2.34.0+` 引入的 `loadHubWindowUrl(win, url, ...)` 与 `WebContentsView` (`hubContents`) 窗口加载链路，同时保留对旧版 `win.loadURL` 的向后兼容；
+  - 在 `patchMainFile` 中新增 Electron 主进程全局 `app.on('web-contents-created')` 双重兜底注入钩子（精准匹配本地 `127.0.0.1`/`localhost` 与官方 `antigravity.google(.com)` 视图，绝不干扰内置浏览器访问外部网页），即使官方未来再次重构 `utils.js` 也能自动生效。
+- **全面补齐 Antigravity `2.32.1` ~ `2.36.0` 最新界面词库（累计新增 450+ 精选中文词条）**：
+  - **`2.32.x`**：多智能体实时监控画布（`All agents`、`Filter agents`、暂停/恢复智能体）、隐私遮挡提示、`SSH` 主机直连管理、云端克隆到本地及快捷键增强；
+  - **`2.33.0`**：插件合集套件（`Bundles` / 添加与审查套件）、内置浏览器浏览数据与按网站管理 Cookie、宿主麦克风流式语音听写与诊断、随手问一键插入主会话；
+  - **`2.34.0`**：自定义侧边栏与筛选排序、编排器与执行器双模型架构（`Orchestrator Model` / `Executor Model`）、对话内联权限审批卡片与细粒度沙盒规则、常规设置（`Interface Layout`、`Queued messages` 等）；
+  - **`2.35.1`**：侧边栏收件箱模式（`Inbox Mode` / 已解决 / 运行中分区）、跨项目移动会话、随手问转为独立新会话、自定义智能体创建与语音听写多语言优先级；
+  - **`2.36.0`**：网络密钥（`Network Secrets`）与环境变量安全管理中心（含 `.env` 批量解析与允许域名白名单）、右侧辅助面板悬浮输入框、会话内与全局设置搜索、表情回应、线程回复及独立 `Git Worktree` 会话分支。
+- **同步更新远程控制网页扩展与油猴脚本至 `v4.3.0`**，并将「每次更新汉化自动同步递增版本号、中文更新日志与 GitHub Release」写入技能规范。
+
+---
+
 ## v4.2.0 (2026-11-12)
 
 ### 🛡️ 核心修复与加固 (Fixes & Hardening)
