@@ -1,9 +1,9 @@
-# Antigravity 全生态中文本地化 Skill 与一键汉化工具 (`v4.4.0`)
+# Antigravity 全生态中文本地化 Skill 与一键汉化工具 (`v4.5.0`)
 
 <p align="left">
-  <img src="https://img.shields.io/badge/Version-v4.4.0-blue?style=flat-square" alt="Version v4.4.0" />
+  <img src="https://img.shields.io/badge/Version-v4.5.0-blue?style=flat-square" alt="Version v4.5.0" />
   <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-success?style=flat-square" alt="macOS & Windows" />
-  <img src="https://img.shields.io/badge/Antigravity-2.37.x%2B%20%7C%20Skill%20%26%20Plugin-purple?style=flat-square" alt="Antigravity Skill" />
+  <img src="https://img.shields.io/badge/Antigravity-2.38.x%2B%20%7C%20Skill%20%26%20Plugin-purple?style=flat-square" alt="Antigravity Skill" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License MIT" />
 </p>
 
@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ v4.4.0 核心特性
+## ✨ v4.5.0 核心特性
 
 1. **🧠 原版思考 + 100% 中文输出（零降智架构）**
    - **UI 层思考面板保护边界 (`isThinkingContentBoundary`)**：仅汉化折叠按钮标题（`思考中...` / `已思考 XX 秒`），**100% 保护思考面板内部的模型原生思考过程（`Thinking`）不被词典逐词硬翻**。

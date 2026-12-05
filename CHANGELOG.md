@@ -1,5 +1,18 @@
 # 版本更新日志 (Changelog)
 
+## v4.5.0 (2026-12-05)
+
+### ✨ 新增功能与版本适配 (Features & Compatibility)
+- **全面适配 Antigravity `2.38.0` 大版本更新（新增 220+ 精选中文词条）**：
+  - **自带 Google AI Studio API 密钥直连 (`API Keys`)**：完整汉化设置中的 `API Keys` 表单、密钥显示/隐藏、删除与重置提示；
+  - **存量额度重置券 (`Banked Resets`)**：完整汉化重置券计数、确认弹窗、立即恢复 100% 配额提示及家庭组权限说明；
+  - **内置浏览器导入 Chrome 会话 Cookie & 下载白名单**：完整汉化 `Import from Chrome`、Chrome 配置文件选择、按网站勾选导入、`Browser File Downloads` 及 `Approved Sites` 全部文案；
+  - **电脑操控 (`Computer Use`) 按应用权限与敏感操作确认卡片**：完整汉化 `Computer use: app permissions`、`Device Control and Data Access`、敏感操作弹窗与「自己接管 (`Take over myself`)」交互；
+  - **技能上传管理、工作区信任模式与节日彩蛋**：完整汉化 `Add Skill` / `Upload to Remote`、`Restricted Mode`、`Hide name and email` 以及 `Seasonal touches`（飘雪节日彩蛋开关）。
+- **验证 `2.38.0` 双重主进程注入钩子与固定证书签名 100% 稳定通过**，同步更新远程控制浏览器扩展包与油猴脚本至 `v4.5.0`。
+
+---
+
 ## v4.4.0 (2026-12-01)
 
 ### ✨ 新增功能与版本适配 (Features & Compatibility)
