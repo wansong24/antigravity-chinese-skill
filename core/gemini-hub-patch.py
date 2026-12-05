@@ -124,28 +124,53 @@ def install_patch():
             if MARKER_START not in prism_bytes and not os.path.exists(bak_path):
                 shutil.copy2(agy_path, bak_path)
 
-            out_buf = io.BytesIO()
-            with zipfile.ZipFile(out_buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as new_zf:
-                for info in orig_zf.infolist():
-                    content = orig_zf.read(info.filename)
-                    if info.filename == "prism_bundle.js":
-                        if MARKER_START in content and MARKER_END in content:
-                            s_idx = content.find(MARKER_START)
-                            content = content[:s_idx].rstrip()
-                        content = content + bundle_js
-                    elif info.filename == "index.html":
-                        content = content.replace(b'src="/prism_bundle.js"', b'src="/prism_bundle.js?v=zh4"')
-                    elif info.filename in BLOATED_SVGS:
-                        content = SIMPLE_SVG
-                    new_zf.writestr(
-                        info,
-                        content,
-                        compress_type=info.compress_type,
-                        compresslevel=9 if info.compress_type == zipfile.ZIP_DEFLATED else None,
-                    )
+            import copy
+            orig_entries = [(info, orig_zf.read(info.filename)) for info in orig_zf.infolist()]
 
-            raw_zip = bytearray(out_buf.getvalue())
+            def build_repacked_zip(shrink_set):
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as new_zf:
+                    for info, content in orig_entries:
+                        if info.filename == "prism_bundle.js":
+                            if MARKER_START in content and MARKER_END in content:
+                                s_idx = content.find(MARKER_START)
+                                content = content[:s_idx].rstrip()
+                            content = content + bundle_js
+                        elif info.filename == "index.html":
+                            content = content.replace(b'src="/prism_bundle.js"', b'src="/prism_bundle.js?v=zh4"')
+                        elif info.filename in shrink_set:
+                            content = SIMPLE_SVG
+                        new_zf.writestr(
+                            copy.copy(info),
+                            content,
+                            compress_type=info.compress_type,
+                            compresslevel=9 if info.compress_type == zipfile.ZIP_DEFLATED else None,
+                        )
+                return bytearray(buf.getvalue())
+
+            shrink_set = set(BLOATED_SVGS)
+            raw_zip = build_repacked_zip(shrink_set)
             diff = target_len - len(raw_zip)
+
+            # 若词库增长导致内嵌 ZIP 略微超出原始槽位，自动按压缩体积从大到小精简低频文件图标以腾出字节空间
+            if diff < 0:
+                extra_svgs = sorted(
+                    (
+                        (info.compress_size, info.filename)
+                        for info, _ in orig_entries
+                        if info.filename.startswith("symbols-icons/icons/")
+                        and info.filename.endswith(".svg")
+                        and info.filename not in shrink_set
+                    ),
+                    reverse=True,
+                )
+                for _, svg_name in extra_svgs:
+                    shrink_set.add(svg_name)
+                    raw_zip = build_repacked_zip(shrink_set)
+                    diff = target_len - len(raw_zip)
+                    if diff >= 0:
+                        break
+
             if not (0 <= diff <= 65535):
                 raise RuntimeError(f"ZIP 对齐差值超出范围: {diff}")
             raw_zip[-2:] = diff.to_bytes(2, "little")
