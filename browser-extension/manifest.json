@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Antigravity Chinese Localization (远程访问与网页端中文汉化)",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "description": "为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供实时简体中文汉化",
   "content_scripts": [
     {

@@ -1350,6 +1350,781 @@
   {
     "regex": "^Select\\s+(.+?)\\s+Theme$",
     "replacement": "选择 $1 主题"
+  },
+  {
+    "regex": "^(\\d+)\\s+projects?$",
+    "replacement": "$1 个项目"
+  },
+  {
+    "regex": "^Modified in\\s+(\\d+)\\s+projects?$",
+    "replacement": "已在 $1 个项目中修改"
+  },
+  {
+    "regex": "^Move to Group:\\s*(.+)$",
+    "replacement": "移动到分组：$1"
+  },
+  {
+    "regex": "^Forked from\\s+(.+)$",
+    "replacement": "分支自 $1"
+  },
+  {
+    "regex": "^Where the agent runs, current:\\s*(.+)$",
+    "replacement": "智能体运行位置，当前：$1"
+  },
+  {
+    "regex": "^Select project, current:\\s*(.+)$",
+    "replacement": "选择项目，当前：$1"
+  },
+  {
+    "regex": "^(\\d+)\\s+[Ss]ide [Qq]uestions?$",
+    "replacement": "$1 个旁路提问"
+  },
+  {
+    "regex": "^View\\s+(\\d+)\\s+side questions?$",
+    "replacement": "查看 $1 个旁路提问"
+  },
+  {
+    "regex": "^Side Question:\\s*(.+)$",
+    "replacement": "旁路提问：$1"
+  },
+  {
+    "regex": "^Question\\s+(\\d+)\\s+of\\s+(\\d+)$",
+    "replacement": "第 $1 / $2 个问题"
+  },
+  {
+    "regex": "^Show\\s+(\\d+)\\s+earlier steps?$",
+    "replacement": "显示前 $1 个步骤"
+  },
+  {
+    "regex": "^Proceed with implementation plan and (\\d+) comments?$",
+    "replacement": "按实施计划继续执行（附带 $1 条评论）"
+  },
+  {
+    "regex": "^Send all\\s*\\((\\d+)\\)$",
+    "replacement": "全部发送 ($1)"
+  },
+  {
+    "regex": "^Sort and filter conversations\\s*\\((\\d+)\\s+active\\)$",
+    "replacement": "排序与筛选会话（$1 个活跃）"
+  },
+  {
+    "regex": "^Marked\\s+(\\d+)\\s+conversations?\\s+as read$",
+    "replacement": "已将 $1 个会话标记为已读"
+  },
+  {
+    "regex": "^Show\\s+(\\d+)\\s+[Mm]ore$",
+    "replacement": "再显示 $1 项"
+  },
+  {
+    "regex": "^Show all\\s*\\((\\d+)\\)$",
+    "replacement": "查看全部 ($1)"
+  },
+  {
+    "regex": "^Show more\\s*\\((\\d+)\\)$",
+    "replacement": "显示更多 ($1)"
+  },
+  {
+    "regex": "^Show submitted\\s*\\((\\d+)\\)$",
+    "replacement": "查看已提交 ($1)"
+  },
+  {
+    "regex": "^Reset\\s*\\((\\d+)\\)$",
+    "replacement": "重置 ($1)"
+  },
+  {
+    "regex": "^Add\\s*\\((\\d+)\\)$",
+    "replacement": "添加 ($1)"
+  },
+  {
+    "regex": "^Generation Steps\\s*\\((\\d+)\\)$",
+    "replacement": "生成步骤 ($1)"
+  },
+  {
+    "regex": "^Available AI credits:\\s*(.+)$",
+    "replacement": "可用 AI 积分：$1"
+  },
+  {
+    "regex": "^Your plan:\\s*(.+)$",
+    "replacement": "您的订阅方案：$1"
+  },
+  {
+    "regex": "^Organization:\\s*(.+)$",
+    "replacement": "所属组织：$1"
+  },
+  {
+    "regex": "^Project ID:\\s*(.+)$",
+    "replacement": "项目 ID：$1"
+  },
+  {
+    "regex": "^Project:\\s*(.+)$",
+    "replacement": "项目：$1"
+  },
+  {
+    "regex": "^Version\\s+([0-9].+)$",
+    "replacement": "版本 $1"
+  },
+  {
+    "regex": "^Changes take effect after restarting\\s+(.+?)\\.?$",
+    "replacement": "更改将在重启 $1 后生效。"
+  },
+  {
+    "regex": "^Saved Gemini API key ending in\\s+(.+)$",
+    "replacement": "已保存尾号为 $1 的 Gemini API 密钥"
+  },
+  {
+    "regex": "^(\\d+)\\s+banked resets?$",
+    "replacement": "$1 张存量重置券"
+  },
+  {
+    "regex": "^(\\d+)\\s+left$",
+    "replacement": "剩余 $1 次"
+  },
+  {
+    "regex": "^(\\d+)%\\s+left$",
+    "replacement": "剩余 $1%"
+  },
+  {
+    "regex": "^(\\d+)%\\s+used$",
+    "replacement": "已使用 $1%"
+  },
+  {
+    "regex": "^·\\s*Expires\\s+(.+?)\\s*\\((\\d+)d left\\)$",
+    "replacement": "· $1 过期（剩余 $2 天）"
+  },
+  {
+    "regex": "^,\\s*expires\\s+(.+)$",
+    "replacement": "，将于 $1 过期"
+  },
+  {
+    "regex": "^Redeemed\\s+(.+?)!\\s+(.+?)\\s+(?:are|is)\\s+back to 100%\\.?$",
+    "replacement": "已使用 $1！$2 已恢复至 100%。"
+  },
+  {
+    "regex": "^You need\\s+(at least \\d+|more)\\s+AI Credits to send messages\\. To continue using\\s+(.+?)\\s+now, purchase more AI Credits\\.(.*)$",
+    "replacement": "发送消息需要更多 AI 积分（$1）。如需立即继续使用 $2，请购买更多 AI 积分。$3"
+  },
+  {
+    "regex": "^Your plan's baseline quota will refresh on\\s+(.+?)\\.?$",
+    "replacement": "您的订阅基础配额将于 $1 刷新。"
+  },
+  {
+    "regex": "^No settings match\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的设置。"
+  },
+  {
+    "regex": "^No sites match\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的网站。"
+  },
+  {
+    "regex": "^No messages matching\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的消息。"
+  },
+  {
+    "regex": "^No MCP servers found for\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的 MCP 服务器。"
+  },
+  {
+    "regex": "^No matching languages for\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的语言。"
+  },
+  {
+    "regex": "^Search languages to add \\(e\\.g\\. English, Spanish, .+, yue\\)\\.\\.\\.$",
+    "replacement": "搜索要添加的语言（例如：英语、西班牙语、中文、粤语）..."
+  },
+  {
+    "regex": "^(.+?)\\s+Queues after the turn$",
+    "replacement": "$1 轮次结束后排队发送"
+  },
+  {
+    "regex": "^(.+?)\\s+Sends immediately$",
+    "replacement": "$1 立即发送"
+  },
+  {
+    "regex": "^(.+?)\\s+On empty prompt, sends next in queue$",
+    "replacement": "$1 输入框为空时，发送下一条排队消息"
+  },
+  {
+    "regex": "^Shortcut\\s+(.+?)\\s+for\\s+(.+)$",
+    "replacement": "$2 的快捷键 $1"
+  },
+  {
+    "regex": "^Remove shortcut\\s+(.+?)\\s+for\\s+(.+)$",
+    "replacement": "移除 $2 的快捷键 $1"
+  },
+  {
+    "regex": "^Add shortcut for\\s+(.+)$",
+    "replacement": "为 $1 添加快捷键"
+  },
+  {
+    "regex": "^Reset\\s+(.+?)\\s+to default$",
+    "replacement": "将 $1 重置为默认"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\" \\(press Enter to replace\\)$",
+    "replacement": "与“$1”冲突（按 Enter 替换）"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\" \\((.+?)\\)$",
+    "replacement": "与“$1”冲突（$2）"
+  },
+  {
+    "regex": "^Conflicts with \"(.+?)\"$",
+    "replacement": "与“$1”冲突"
+  },
+  {
+    "regex": "^Recording shortcut for\\s+(.+?)\\. Press keys to bind, Enter to save, Escape to cancel\\.?$",
+    "replacement": "正在录制 $1 的快捷键。请按键绑定，按 Enter 保存，按 Esc 取消。"
+  },
+  {
+    "regex": "^Conflict: also assigned to\\s+(.+)$",
+    "replacement": "冲突：同时分配给了 $1"
+  },
+  {
+    "regex": "^Import cookies from Chrome\\s*\\((.+?)\\)$",
+    "replacement": "从 Chrome 导入 Cookie ($1)"
+  },
+  {
+    "regex": "^Deleted cookies for\\s+(.+)$",
+    "replacement": "已清除 $1 的 Cookie"
+  },
+  {
+    "regex": "^Delete cookies for\\s+(.+)$",
+    "replacement": "清除 $1 的 Cookie"
+  },
+  {
+    "regex": "^No cookies found for\\s+(.+?)\\s+in Chrome\\.?$",
+    "replacement": "未在 Chrome 中找到 $1 的 Cookie。"
+  },
+  {
+    "regex": "^Imported\\s+(.+?)\\s+for\\s+(.+?)\\s+from\\s+(.+?)\\.(.*)$",
+    "replacement": "已从 $3 为 $2 导入 $1。$4"
+  },
+  {
+    "regex": "^The browser blocked the download of\\s+(.+)$",
+    "replacement": "浏览器已阻止下载 $1"
+  },
+  {
+    "regex": "^Blocked navigation to \"(.+?)\"$",
+    "replacement": "已阻止跳转到“$1”"
+  },
+  {
+    "regex": "^Blocked popup to \"(.+?)\"$",
+    "replacement": "已阻止弹窗跳转到“$1”"
+  },
+  {
+    "regex": "^Blocked cross-origin subframe \"(.+?)\"$",
+    "replacement": "已阻止跨域子框架“$1”"
+  },
+  {
+    "regex": "^Blocked external popup navigation to \"(.+?)\"$",
+    "replacement": "已阻止外部弹窗跳转到“$1”"
+  },
+  {
+    "regex": "^Search Google for \"(.+?)\"$",
+    "replacement": "在 Google 上搜索“$1”"
+  },
+  {
+    "regex": "^Permission for\\s+(.+)$",
+    "replacement": "$1 的权限"
+  },
+  {
+    "regex": "^Last used\\s+(.+)$",
+    "replacement": "上次使用：$1"
+  },
+  {
+    "regex": "^Always allow\\s+(.+?)\\s+\\(still asks before deleting or sending\\)$",
+    "replacement": "始终允许 $1（删除或发送前仍会询问）"
+  },
+  {
+    "regex": "^Never allow\\s+(.+)$",
+    "replacement": "永不允许 $1"
+  },
+  {
+    "regex": "^Allowed in\\s+(.+)$",
+    "replacement": "允许用于：$1"
+  },
+  {
+    "regex": "^Revoke all:\\s*(.+)$",
+    "replacement": "全部撤销：$1"
+  },
+  {
+    "regex": "^Revoke:\\s*(.+)$",
+    "replacement": "撤销：$1"
+  },
+  {
+    "regex": "^All\\s+(\\d+)\\s+will be revoked\\. The plugin will ask before doing this again\\.?$",
+    "replacement": "全部 $1 项授权将被撤销，插件下次执行前将重新请求确认。"
+  },
+  {
+    "regex": "^Configure what the agent can do in local and\\s+(.+?)\\s+conversations\\.?$",
+    "replacement": "配置智能体在本地和 $1 会话中可执行的操作。"
+  },
+  {
+    "regex": "^Controls permissions for\\s+(.+?)\\s+conversations\\.?$",
+    "replacement": "控制 $1 会话的权限。"
+  },
+  {
+    "regex": "^Inherits your Global Permissions when working\\s+(.+?)\\.?$",
+    "replacement": "在 $1 工作时继承全局权限。"
+  },
+  {
+    "regex": "^(.+?)\\s+\\(experimental\\)$",
+    "replacement": "$1（实验性）"
+  },
+  {
+    "regex": "^Configure global network secrets and environment variables for your\\s+(.+?)\\s+environments\\.?$",
+    "replacement": "配置您的 $1 环境所需的全局网络密钥与环境变量。"
+  },
+  {
+    "regex": "^Configure global network secrets for your\\s+(.+?)\\s+environments\\.?$",
+    "replacement": "配置您的 $1 环境所需的全局网络密钥。"
+  },
+  {
+    "regex": "^Replace environment variable:\\s*(.+)$",
+    "replacement": "替换环境变量：$1"
+  },
+  {
+    "regex": "^Replace secret:\\s*(.+)$",
+    "replacement": "替换密钥：$1"
+  },
+  {
+    "regex": "^Add environment variable:\\s*(.+)$",
+    "replacement": "添加环境变量：$1"
+  },
+  {
+    "regex": "^Add network secret:\\s*(.+)$",
+    "replacement": "添加网络密钥：$1"
+  },
+  {
+    "regex": "^Environment variable \"(.+?)\" is reserved by the system and cannot be used\\. Choose a different (?:key|name)\\.?$",
+    "replacement": "环境变量“$1”为系统保留名称，无法使用，请更换其他名称。"
+  },
+  {
+    "regex": "^Please fill in all required fields:\\s*(.+)$",
+    "replacement": "请填写所有必填字段：$1"
+  },
+  {
+    "regex": "^Sign-ins to\\s+(.+?)\\s+are kept in the cloud with your account\\.?$",
+    "replacement": "$1 的登录凭据将随您的账号保存在云端。"
+  },
+  {
+    "regex": "^Make\\s+(.+?)\\s+the default\\s+(.+?)\\s+account$",
+    "replacement": "将 $1 设为默认的 $2 账号"
+  },
+  {
+    "regex": "^Secret for a new\\s+(.+?)\\s+account$",
+    "replacement": "新 $1 账号的密钥"
+  },
+  {
+    "regex": "^Secret for\\s+(.+)$",
+    "replacement": "$1 的密钥"
+  },
+  {
+    "regex": "^New secret for\\s+(.+)$",
+    "replacement": "$1 的新密钥"
+  },
+  {
+    "regex": "^Label for\\s+(.+)$",
+    "replacement": "$1 的标签"
+  },
+  {
+    "regex": "^Authorization code for\\s+(.+)$",
+    "replacement": "$1 的授权码"
+  },
+  {
+    "regex": "^Sign in to\\s+(.+?)\\s*\\((.+?)\\)$",
+    "replacement": "登录 $1（$2）"
+  },
+  {
+    "regex": "^Sign in to\\s+(.+)$",
+    "replacement": "登录 $1"
+  },
+  {
+    "regex": "^Disconnect\\s+([A-Za-z0-9 ._\\-]{2,40})$",
+    "replacement": "断开 $1"
+  },
+  {
+    "regex": "^Configure\\s+([A-Za-z0-9 ._\\-]{2,40})$",
+    "replacement": "配置 $1"
+  },
+  {
+    "regex": "^Enter your\\s+(.+?)\\s+to continue to OAuth sign-in\\.?$",
+    "replacement": "输入您的 $1 以继续 OAuth 登录。"
+  },
+  {
+    "regex": "^Review\\s+(.+?)\\s+before installing$",
+    "replacement": "安装前请审查 $1"
+  },
+  {
+    "regex": "^Install folder \"(.+?)\" is already in use$",
+    "replacement": "安装目录“$1”已被占用"
+  },
+  {
+    "regex": "^Retry loading\\s+(.+?)\\s+configuration$",
+    "replacement": "重试加载 $1 配置"
+  },
+  {
+    "regex": "^Retry loading sign-in for\\s+(.+)$",
+    "replacement": "重试加载 $1 的登录信息"
+  },
+  {
+    "regex": "^Choose\\s+(Antigravity|Jetski)'s Voice$",
+    "replacement": "选择 $1 的语音"
+  },
+  {
+    "regex": "^(.+?),\\s*voice\\s+(\\d+)\\s+of\\s+(\\d+)$",
+    "replacement": "$1，第 $2 / $3 种语音"
+  },
+  {
+    "regex": "^Delete all\\s+(.+?)\\s+data$",
+    "replacement": "删除所有 $1 数据"
+  },
+  {
+    "regex": "^Delete All\\s+(.+?)\\s+Data\\?$",
+    "replacement": "确定删除所有 $1 数据？"
+  },
+  {
+    "regex": "^System default \\((.+?)\\)$",
+    "replacement": "系统默认（$1）"
+  },
+  {
+    "regex": "^(\\d+)\\s+accounts?$",
+    "replacement": "$1 个账号"
+  },
+  {
+    "regex": "^(\\d+)\\s+sites?$",
+    "replacement": "$1 个网站"
+  },
+  {
+    "regex": "^(\\d+)\\s+comments?$",
+    "replacement": "$1 条评论"
+  },
+  {
+    "regex": "^(\\d+)\\s+files?\\s+changed$",
+    "replacement": "$1 个文件已更改"
+  },
+  {
+    "regex": "^(\\d+)\\s+waiting on you$",
+    "replacement": "$1 项等待您处理"
+  },
+  {
+    "regex": "^(\\d+)\\s+needing your input$",
+    "replacement": "$1 项需要您输入"
+  },
+  {
+    "regex": "^Reset\\s+(\\d+)\\s+overrides?$",
+    "replacement": "重置 $1 项覆盖"
+  },
+  {
+    "regex": "^Stop\\s+(\\d+)\\s+selected$",
+    "replacement": "停止已选的 $1 项"
+  },
+  {
+    "regex": "^Stopping\\s+(\\d+)\\s+tasks?$",
+    "replacement": "正在停止 $1 个任务"
+  },
+  {
+    "regex": "^Closed\\s+(\\d+)\\s+terminals?$",
+    "replacement": "已关闭 $1 个终端"
+  },
+  {
+    "regex": "^Stop\\s+(\\d+)\\s+(?:items?|tasks?|terminals?|processes?)\\?$",
+    "replacement": "确定停止这 $1 项？"
+  },
+  {
+    "regex": "^(\\d+)\\s+rules? exceeded the rules budget and (?:was|were) demoted from full inline content to a file-path pointer\\.?$",
+    "replacement": "$1 条规则超出上下文配额，已从完整内联内容降级为文件路径引用。"
+  },
+  {
+    "regex": "^(\\d+)\\s+items? in\\s+(.+?)\\s+exceeded the customization budget and (?:was|were) excluded from context\\.?$",
+    "replacement": "$2 中有 $1 项超出自定义配置配额，已从上下文中排除。"
+  },
+  {
+    "regex": "^(\\d+)\\s+tools? in this MCP server \\((.+?) tokens\\) exceeded the customization budget and were excluded from context\\.?$",
+    "replacement": "此 MCP 服务器中有 $1 个工具（$2 tokens）超出自定义配置配额，已从上下文中排除。"
+  },
+  {
+    "regex": "^Trust folders in\\s+(.+?)\\?$",
+    "replacement": "是否信任 $1 中的文件夹？"
+  },
+  {
+    "regex": "^Trusted through\\s+(.+)$",
+    "replacement": "通过 $1 获得信任"
+  },
+  {
+    "regex": "^Connected to\\s+(.+)$",
+    "replacement": "已连接至 $1"
+  },
+  {
+    "regex": "^Couldn't connect to\\s+(.+)$",
+    "replacement": "无法连接至 $1"
+  },
+  {
+    "regex": "^You're signing in on\\s+(.+?)\\. Your sign-in stays on that machine\\.?$",
+    "replacement": "您正在 $1 上登录，登录状态将保留在该机器上。"
+  },
+  {
+    "regex": "^This window's agents, files, and terminals are on\\s+(.+?)\\.?$",
+    "replacement": "此窗口的智能体、文件和终端均运行在 $1 上。"
+  },
+  {
+    "regex": "^Remove\\s+(.+?)\\s+from Recent$",
+    "replacement": "从最近记录中移除 $1"
+  },
+  {
+    "regex": "^Cannot add folder: \"(.+?)\" is not a valid folder location\\.?$",
+    "replacement": "无法添加文件夹：“$1”不是有效的文件夹路径。"
+  },
+  {
+    "regex": "^Failed to resolve folder:\\s*(.+)$",
+    "replacement": "解析文件夹失败：$1"
+  },
+  {
+    "regex": "^Cannot add folder with unparseable URI:\\s*(.+)$",
+    "replacement": "无法添加 URI 无法解析的文件夹：$1"
+  },
+  {
+    "regex": "^A file already exists at\\s+(.+?)\\.?$",
+    "replacement": "路径 $1 处已存在同名文件。"
+  },
+  {
+    "regex": "^Can[’']t create this path — [“\"](.+?)[”\"] is a file, not a folder\\.?$",
+    "replacement": "无法创建此路径 —“$1”是文件而非文件夹。"
+  },
+  {
+    "regex": "^The folder [“\"](.+?)[”\"] does not exist\\. Would you like to create it\\?$",
+    "replacement": "文件夹“$1”不存在，是否立即创建？"
+  },
+  {
+    "regex": "^[“\"](.+?)[”\"] isn[’']t a valid folder name\\.?$",
+    "replacement": "“$1”不是有效的文件夹名称。"
+  },
+  {
+    "regex": "^A project's private resources must all belong to one owner \\((.+?)\\)\\.?$",
+    "replacement": "项目的私有资源必须全部属于同一所有者（$1）。"
+  },
+  {
+    "regex": "^Edit (?:project|workspace) name$",
+    "replacement": "编辑项目名称"
+  },
+  {
+    "regex": "^Delete (?:project|workspace)$",
+    "replacement": "删除项目"
+  },
+  {
+    "regex": "^Duplicate (?:project|workspace) name$",
+    "replacement": "项目名称重复"
+  },
+  {
+    "regex": "^Agent settings and permissions for conversations outside of (?:projects|workspaces)\\.?$",
+    "replacement": "项目外会话的智能体设置与权限。"
+  },
+  {
+    "regex": "^Settings for conversations outside of (?:projects|workspaces)\\.?$",
+    "replacement": "项目外会话的设置。"
+  },
+  {
+    "regex": "^Manage (?:project|workspace) (?:resources|folders), agent settings, and permissions\\.?$",
+    "replacement": "管理项目文件夹、智能体设置与权限。"
+  },
+  {
+    "regex": "^Manage (?:project|workspace) (?:resources|folders) and settings\\.?$",
+    "replacement": "管理项目文件夹与设置。"
+  },
+  {
+    "regex": "^Manage (?:project|workspace) (?:resources|folders)\\.?$",
+    "replacement": "管理项目文件夹。"
+  },
+  {
+    "regex": "^Opens the New Conversation screen for this (?:project|workspace)$",
+    "replacement": "为此项目打开新建会话界面"
+  },
+  {
+    "regex": "^New (?:Project|Workspace)\\.\\.\\.$",
+    "replacement": "新建项目..."
+  },
+  {
+    "regex": "^Remove from (?:Project|Workspace)$",
+    "replacement": "从项目中移除"
+  },
+  {
+    "regex": "^Move to (?:Project|Workspace)$",
+    "replacement": "移至项目"
+  },
+  {
+    "regex": "^(?:Project|Workspace) archived$",
+    "replacement": "项目已归档"
+  },
+  {
+    "regex": "^(?:Project|Workspace) deleted$",
+    "replacement": "项目已删除"
+  },
+  {
+    "regex": "^Failed to archive (?:project|workspace)$",
+    "replacement": "归档项目失败"
+  },
+  {
+    "regex": "^Failed to delete (?:project|workspace)$",
+    "replacement": "删除项目失败"
+  },
+  {
+    "regex": "^Clone from\\s+(.+)$",
+    "replacement": "从 $1 克隆"
+  },
+  {
+    "regex": "^Delete side question:\\s*(.+)$",
+    "replacement": "删除随手问：$1"
+  },
+  {
+    "regex": "^Help us improve\\s+(.+?)\\.?$",
+    "replacement": "帮助我们改进 $1。"
+  },
+  {
+    "regex": "^Unfold lines\\s+(\\d+)-(\\d+)$",
+    "replacement": "展开第 $1-$2 行"
+  },
+  {
+    "regex": "^Comment on page\\s+(\\d+)$",
+    "replacement": "第 $1 页评论"
+  },
+  {
+    "regex": "^Search match on page\\s+(\\d+)$",
+    "replacement": "第 $1 页搜索匹配项"
+  },
+  {
+    "regex": "^Bounding box on page\\s+(\\d+)$",
+    "replacement": "第 $1 页边界框"
+  },
+  {
+    "regex": "^Preview unavailable\\s*[—-]\\s*(.+)$",
+    "replacement": "无法预览 — $1"
+  },
+  {
+    "regex": "^Low contrast ratio \\((.+?)\\)\\. Text may be hard to read\\.?$",
+    "replacement": "对比度偏低（$1），文字可能难以辨认。"
+  },
+  {
+    "regex": "^Exited with code\\s+(\\d+)\\.?$",
+    "replacement": "进程已退出，退出码：$1。"
+  },
+  {
+    "regex": "^Toggle Word Wrap(.*)$",
+    "replacement": "切换自动换行$1"
+  },
+  {
+    "regex": "^Are you sure you want to delete the hook \"(.+?)\"\\?$",
+    "replacement": "确定要删除钩子“$1”吗？"
+  },
+  {
+    "regex": "^Started \"(.+?)\"\\.?$",
+    "replacement": "已启动“$1”。"
+  },
+  {
+    "regex": "^Restarted \"(.+?)\"\\.?$",
+    "replacement": "已重启“$1”。"
+  },
+  {
+    "regex": "^Deleted \"(.+?)\"\\.?$",
+    "replacement": "已删除“$1”。"
+  },
+  {
+    "regex": "^Enabled \"(.+?)\"\\.?$",
+    "replacement": "已启用“$1”。"
+  },
+  {
+    "regex": "^Failed to start \"(.+?)\"\\.?$",
+    "replacement": "启动“$1”失败。"
+  },
+  {
+    "regex": "^Failed to save \"(.+?)\"$",
+    "replacement": "保存“$1”失败"
+  },
+  {
+    "regex": "^Failed to update \"(.+?)\"$",
+    "replacement": "更新“$1”失败"
+  },
+  {
+    "regex": "^Failed to delete \"(.+?)\"$",
+    "replacement": "删除“$1”失败"
+  },
+  {
+    "regex": "^Failed to save\\s+(.+?):\\s*(.+)$",
+    "replacement": "保存 $1 失败：$2"
+  },
+  {
+    "regex": "^Failed to delete\\s+(.+?):\\s*(.+)$",
+    "replacement": "删除 $1 失败：$2"
+  },
+  {
+    "regex": "^Failed to create\\s+(.+?):\\s*(.+)$",
+    "replacement": "创建 $1 失败：$2"
+  },
+  {
+    "regex": "^Error signing in to MCP server:\\s*(.+)$",
+    "replacement": "登录 MCP 服务器出错：$1"
+  },
+  {
+    "regex": "^Error starting sign-in:\\s*(.+)$",
+    "replacement": "启动登录出错：$1"
+  },
+  {
+    "regex": "^Error submitting auth code:\\s*(.+)$",
+    "replacement": "提交授权码出错：$1"
+  },
+  {
+    "regex": "^Error disconnecting MCP server:\\s*(.+)$",
+    "replacement": "断开 MCP 服务器出错：$1"
+  },
+  {
+    "regex": "^Error installing MCP server:\\s*(.+)$",
+    "replacement": "安装 MCP 服务器出错：$1"
+  },
+  {
+    "regex": "^Error toggling MCP server:\\s*(.+)$",
+    "replacement": "切换 MCP 服务器状态出错：$1"
+  },
+  {
+    "regex": "^Error deleting MCP server:\\s*(.+)$",
+    "replacement": "删除 MCP 服务器出错：$1"
+  },
+  {
+    "regex": "^Error toggling tool:\\s*(.+)$",
+    "replacement": "切换工具状态出错：$1"
+  },
+  {
+    "regex": "^Error refreshing MCP servers:\\s*(.+)$",
+    "replacement": "刷新 MCP 服务器列表出错：$1"
+  },
+  {
+    "regex": "^Added MCP server \"(.+?)\", but it failed to start:\\s*(.+)$",
+    "replacement": "已添加 MCP 服务器“$1”，但启动失败：$2"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have a remote configuration\\.?$",
+    "replacement": "MCP 服务器“$1”没有远程配置。"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have a supported configuration\\.?$",
+    "replacement": "MCP 服务器“$1”没有受支持的配置。"
+  },
+  {
+    "regex": "^No installation command found for MCP server \"(.+?)\"\\.?$",
+    "replacement": "未找到 MCP 服务器“$1”的安装命令。"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" does not have any installation commands\\.?$",
+    "replacement": "MCP 服务器“$1”不包含任何安装命令。"
+  },
+  {
+    "regex": "^MCP server \"(.+?)\" not found in the store\\.?$",
+    "replacement": "商店中未找到 MCP 服务器“$1”。"
+  },
+  {
+    "regex": "^Server \"(.+?)\" not found in config$",
+    "replacement": "配置中未找到服务器“$1”"
+  },
+  {
+    "regex": "^Select all in\\s+(.+)$",
+    "replacement": "全选 $1"
   }
 ]
-

@@ -1,5 +1,17 @@
 # 版本更新日志 (Changelog)
 
+## v4.5.1 (2026-12-05)
+
+### 🎨 深度全量补齐（新增 433 条精确词条 + 179 组动态正则）
+- **全面深度扫描 `Antigravity 2.38.0` 完整前端包 (`main.js`)，补齐所有设置页、侧边栏与弹窗遗漏文案**：
+  - **模型配置与订阅卡片**：补齐 `You are subscribed to the best Google AI plan.`、`Available AI credits: N`、编排器设置说明（`Orchestrator Settings` / `Orchestrator Model` / `Model selection`）、`API Keys` 内联超链接拆分句（`your Google AI Studio key` + `to use Gemini models at API pricing for chats on this computer.`）以及存量重置券 (`Banked Resets`) 剩余数量与到期提示；
+  - **侧边栏与列表动态标签**：补齐 `Show N More`、`Show all (N)`、`Show more (N)`、`Show submitted (N)`、`Reset (N)`、`Add (N)` 等动态计数按钮及各类搜索空状态提示（`No settings/sites/messages match “...”`）；
+  - **浏览器、环境凭据、快捷键、语音、电脑操控与项目信任**：补齐浏览器错误页与 `Chrome` 远程调试/Cookie 导入提示、网络密钥与环境变量说明、快捷键录制与冲突提示、27 种听写语言名称、电脑操控 (`Computer Use`) 系统权限引导与敏感操作确认卡片、项目受限模式及自动化配置全套文案；
+- **词库三层源码全量回写同步**：将 `v4.3.0 ~ v4.5.0` 的 615 条精确词条与 15 组正则完整回写至 `dict/src/`，词库编译管线 (`npm run build:dict`) 现输出 **5,517 条精确词条 + 532 组动态正则**，100% 通过四重质量门禁。
+- **同步更新远程控制浏览器扩展包 (`antigravity-remote-zh-extension.zip`)、油猴脚本与 `Gemini.app` 内嵌补丁至 `v4.5.1`**。
+
+---
+
 ## v4.5.0 (2026-12-05)
 
 ### ✨ 新增功能与版本适配 (Features & Compatibility)
