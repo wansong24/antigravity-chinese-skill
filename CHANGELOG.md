@@ -1,5 +1,18 @@
 # 版本更新日志 (Changelog)
 
+## v4.6.0 (2026-12-08)
+
+### ✨ 全面适配 Antigravity `2.39.0` 大版本更新（新增 377 条精选词条 + 80 组动态正则）
+词库总规模提升至 **5,894 条精确词条 + 612 组动态正则**，全面覆盖 `2.39.0`（`+489 KB` 前端新增）全部核心新特性：
+- **引导式模型选择与推荐思考强度 (`Guided model selection`)**：完整汉化自动推荐思考深度开关、手动切换提示及会话模型选择器文案；
+- **远程 MCP 服务器 URL 直连与 OAuth 认证 (`Your MCP servers`)**：完整汉化通过 URL 添加远程 MCP 服务器、OAuth 登录、连接状态（`Connected` / `Expired` / `Not signed in`）与凭据重连交互；
+- **电脑实时视图、操控步骤回放与原生隐私护盾 (`Computer view` / `Computer steps`)**：完整汉化电脑实时预览流、步骤回放记录、密码框/隐私规则自动遮挡提示（`Window hidden for privacy`）与「由我亲自输入 (`I’ll enter it`)」交接交互；
+- **多方案切换 (`Your plans` / `Select plan`) 与 5 小时额度限额提醒**：完整汉化个人免费版、Google One、`Gemini Enterprise`、`Gemini platform API` 按量付费选项及 5 小时配额重置提示；
+- **会话暂缓 (`Snooze`)、置顶整个项目、侧边栏团队智能体与话题路由**：完整汉化 `Snooze` / `Wake now`、`Pin Entire Project`、侧边栏团队智能体筛选、消息引用回复、话题路由及细粒度权限保存规则（`Save rule to always allow ...`）；
+- **外观表情动画 (`Agent emotes`)、Git Amend 修订提交与内置浏览器串流视口 (`Streamed browser viewport`)**：完整汉化所有新增交互与错误提示，同步更新远程控制浏览器扩展包与油猴脚本至 `v4.6.0`。
+
+---
+
 ## v4.5.1 (2026-12-05)
 
 ### 🎨 深度全量补齐（新增 433 条精确词条 + 179 组动态正则）

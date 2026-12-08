@@ -2126,5 +2126,325 @@
   {
     "regex": "^Select all in\\s+(.+)$",
     "replacement": "全选 $1"
+  },
+  {
+    "regex": "^Your 5-hour usage limit has been reached\\. It will refresh on\\s+(.+?)\\.?$",
+    "replacement": "您已达到 5 小时使用限额，将于 $1 刷新。"
+  },
+  {
+    "regex": "^Your quota for this model resets (?:at|on)\\s+(.+?)\\.?$",
+    "replacement": "您在此模型上的配额将于 $1 重置。"
+  },
+  {
+    "regex": "^Your quota for this model will reset on\\s+(.+?)\\. Switch to another available model to continue\\.?$",
+    "replacement": "您在此模型上的配额将于 $1 重置，请切换至其他可用模型继续。"
+  },
+  {
+    "regex": "^Your quota for\\s+(.+?)\\s+will reset on\\s+(.+?)\\. Switch to another available model to continue\\.?$",
+    "replacement": "您在 $1 上的配额将于 $2 重置，请切换至其他可用模型继续。"
+  },
+  {
+    "regex": "^Your quota for\\s+(.+?)\\s+has been reached\\. Switch to another available model to continue\\.?$",
+    "replacement": "您在 $1 上的配额已用完，请切换至其他可用模型继续。"
+  },
+  {
+    "regex": "^Showing latest\\s+(\\d+)\\s+computer steps$",
+    "replacement": "显示最近 $1 个电脑操控步骤"
+  },
+  {
+    "regex": "^(\\d+)\\s+computer steps?$",
+    "replacement": "$1 个电脑操控步骤"
+  },
+  {
+    "regex": "^(\\d+)\\s+actions?$",
+    "replacement": "$1 项操作"
+  },
+  {
+    "regex": "^Confirm action in\\s+(.+)$",
+    "replacement": "在 $1 中确认操作"
+  },
+  {
+    "regex": "^Enter credentials directly in\\s+(.+?), then reply in chat\\.?$",
+    "replacement": "请直接在 $1 中输入凭据，完成后回到对话中回复。"
+  },
+  {
+    "regex": "^Live preview unavailable\\s*·\\s*(.+)$",
+    "replacement": "实时预览不可用 · $1"
+  },
+  {
+    "regex": "^Live tab of\\s+(.+)$",
+    "replacement": "$1 的实时标签页"
+  },
+  {
+    "regex": "^Keyboard input for\\s+(.+)$",
+    "replacement": "$1 的键盘输入"
+  },
+  {
+    "regex": "^Script screenshots\\s*\\((\\d+)\\)$",
+    "replacement": "脚本截图 ($1)"
+  },
+  {
+    "regex": "^Changes take effect after relaunching\\s+(.+?)\\.?$",
+    "replacement": "更改将在重新启动 $1 后生效。"
+  },
+  {
+    "regex": "^Yes, allow downloads from (.+?) for this run$",
+    "replacement": "是，本次运行允许从 $1 下载"
+  },
+  {
+    "regex": "^Yes, save rule for '(.+?)' in this conversation$",
+    "replacement": "是，在本会话中保存“$1”的允许规则"
+  },
+  {
+    "regex": "^Yes, allow downloads from (.+?) in this conversation$",
+    "replacement": "是，在本会话中允许从 $1 下载"
+  },
+  {
+    "regex": "^Yes, allow (.+?) in this conversation$",
+    "replacement": "是，在本会话中允许 $1"
+  },
+  {
+    "regex": "^Yes, and always allow '(.+?)' in this conversation$",
+    "replacement": "是，且在本会话中始终允许“$1”"
+  },
+  {
+    "regex": "^Yes, save rule for '(.+?)' globally$",
+    "replacement": "是，全局保存“$1”的允许规则"
+  },
+  {
+    "regex": "^Yes, always allow downloads from (.+)$",
+    "replacement": "是，始终允许从 $1 下载"
+  },
+  {
+    "regex": "^Yes, always allow (.+)$",
+    "replacement": "是，始终允许 $1"
+  },
+  {
+    "regex": "^Yes, and always allow '(.+?)'$",
+    "replacement": "是，且始终允许“$1”"
+  },
+  {
+    "regex": "^Show\\s+(.+?)\\s+in sidebar$",
+    "replacement": "在侧边栏显示 $1"
+  },
+  {
+    "regex": "^Added\\s+(.+?)\\s+to sidebar$",
+    "replacement": "已将 $1 添加至侧边栏"
+  },
+  {
+    "regex": "^Hide\\s+(.+?)\\s+from sidebar$",
+    "replacement": "从侧边栏隐藏 $1"
+  },
+  {
+    "regex": "^Hidden\\s+(.+?)\\s+from sidebar$",
+    "replacement": "已从侧边栏隐藏 $1"
+  },
+  {
+    "regex": "^Added\\s+(\\d+)\\s+team agents? to sidebar$",
+    "replacement": "已将 $1 个团队智能体添加至侧边栏"
+  },
+  {
+    "regex": "^Hidden\\s+(\\d+)\\s+team agents? from sidebar$",
+    "replacement": "已从侧边栏隐藏 $1 个团队智能体"
+  },
+  {
+    "regex": "^(\\d+)\\s+new team agents? available$",
+    "replacement": "有 $1 个新的团队智能体可用"
+  },
+  {
+    "regex": "^(\\d+)\\s+new agents? available$",
+    "replacement": "有 $1 个新智能体可用"
+  },
+  {
+    "regex": "^Show in Sidebar\\s*\\((\\d+)\\)$",
+    "replacement": "在侧边栏显示 ($1)"
+  },
+  {
+    "regex": "^Automation backlog\\s*\\((\\d+)\\)$",
+    "replacement": "自动化待办队列 ($1)"
+  },
+  {
+    "regex": "^(\\d+)\\s+pinned conversations?$",
+    "replacement": "$1 个已置顶会话"
+  },
+  {
+    "regex": "^(\\d+)\\s+hidden hosts?$",
+    "replacement": "$1 个隐藏主机"
+  },
+  {
+    "regex": "^Show\\s+(\\d+)\\s+more subagents?$",
+    "replacement": "再显示 $1 个子智能体"
+  },
+  {
+    "regex": "^Show\\s+(\\d+)\\s+more linked artifacts?$",
+    "replacement": "再显示 $1 个关联产物"
+  },
+  {
+    "regex": "^(\\d+)\\s+more linked artifacts?$",
+    "replacement": "还有 $1 个关联产物"
+  },
+  {
+    "regex": "^(\\d+)\\s+linked items?$",
+    "replacement": "$1 个关联项"
+  },
+  {
+    "regex": "^(\\d+)\\s+messages?$",
+    "replacement": "$1 条消息"
+  },
+  {
+    "regex": "^(\\d+)\\s+turns?$",
+    "replacement": "$1 轮对话"
+  },
+  {
+    "regex": "^Turn\\s+(\\d+)\\s+of\\s+(\\d+)$",
+    "replacement": "第 $1 / $2 轮"
+  },
+  {
+    "regex": "^Worked for\\s+(.+)$",
+    "replacement": "已运行 $1"
+  },
+  {
+    "regex": "^(\\d+)\\s+skills? uploaded to Remote$",
+    "replacement": "已上传 $1 项技能至远端"
+  },
+  {
+    "regex": "^Upload all local\\s*\\((\\d+)\\)$",
+    "replacement": "上传全部本地技能 ($1)"
+  },
+  {
+    "regex": "^No automations match\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的自动化任务。"
+  },
+  {
+    "regex": "^No connectors match\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的连接器。"
+  },
+  {
+    "regex": "^No plugins found for\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的插件。"
+  },
+  {
+    "regex": "^No apps found for\\s+[“\"](.+?)[”\"]\\.?$",
+    "replacement": "未找到与“$1”匹配的应用。"
+  },
+  {
+    "regex": "^Search for\\s+\"(.+?)\"\\s+in the Marketplace$",
+    "replacement": "在插件市场搜索“$1”"
+  },
+  {
+    "regex": "^Until Tomorrow,\\s*(.+)$",
+    "replacement": "暂缓至明天 $1"
+  },
+  {
+    "regex": "^Snoozed\\s+\"(.+?)\"$",
+    "replacement": "已暂缓“$1”"
+  },
+  {
+    "regex": "^Resolved\\s+\"(.+?)\"$",
+    "replacement": "已解决“$1”"
+  },
+  {
+    "regex": "^Context window about\\s+(\\d+)%\\s+full, compacted since the last response$",
+    "replacement": "上下文窗口已占用约 $1%（上次回复后已自动压缩）"
+  },
+  {
+    "regex": "^Context window\\s+(\\d+)%\\s+full$",
+    "replacement": "上下文窗口已占用 $1%"
+  },
+  {
+    "regex": "^(\\d+)%\\s+of the context window used$",
+    "replacement": "已使用 $1% 上下文窗口"
+  },
+  {
+    "regex": "^(\\d+)%\\s+complete$",
+    "replacement": "已完成 $1%"
+  },
+  {
+    "regex": "^Voice [Ss]peed,\\s*(.+?)x$",
+    "replacement": "语音速度，$1 倍速"
+  },
+  {
+    "regex": "^Recording exceeds 15MB limit \\((.+?)\\)$",
+    "replacement": "录屏文件超出 15MB 上限（$1）"
+  },
+  {
+    "regex": "^Failed to compress image to fit within\\s+(.+)$",
+    "replacement": "无法将图片压缩至 $1 以内"
+  },
+  {
+    "regex": "^(.+?)\\s+file uploads are not currently supported in remote mode$",
+    "replacement": "远程模式暂不支持上传 $1 文件"
+  },
+  {
+    "regex": "^Select at least\\s+(\\d+)\\s+items?$",
+    "replacement": "请至少选择 $1 项"
+  },
+  {
+    "regex": "^Select at most\\s+(\\d+)\\s+items?$",
+    "replacement": "最多只能选择 $1 项"
+  },
+  {
+    "regex": "^\\+(\\d+)\\s+more \\(Show all\\)$",
+    "replacement": "还有 $1 项（查看全部）"
+  },
+  {
+    "regex": "^(\\d+)\\s+folders in this project could not be loaded because their locations are invalid\\.?$",
+    "replacement": "此项目中有 $1 个文件夹因路径无效而无法加载。"
+  },
+  {
+    "regex": "^Couldn't make\\s+(.+?)\\s+the default:\\s*(.+)$",
+    "replacement": "无法将 $1 设为默认：$2"
+  },
+  {
+    "regex": "^(.+?)\\s+is now the default account$",
+    "replacement": "$1 已设为默认账号"
+  },
+  {
+    "regex": "^Move this conversation to \"(.+?)\"\\?$",
+    "replacement": "确定将此会话移至“$1”吗？"
+  },
+  {
+    "regex": "^Archive\\s+(?:Project|Workspace)$",
+    "replacement": "归档项目"
+  },
+  {
+    "regex": "^(.+?)\\s+\\(Archived\\)$",
+    "replacement": "$1（已归档）"
+  },
+  {
+    "regex": "^\"(.+?)\" not found on page\\s+(\\d+)$",
+    "replacement": "第 $2 页未找到“$1”"
+  },
+  {
+    "regex": "^Disable Word Wrap \\((.+?)\\)$",
+    "replacement": "关闭自动换行 ($1)"
+  },
+  {
+    "regex": "^Enable Word Wrap \\((.+?)\\)$",
+    "replacement": "开启自动换行 ($1)"
+  },
+  {
+    "regex": "^Agent default \\((.+?)\\)$",
+    "replacement": "智能体默认 ($1)"
+  },
+  {
+    "regex": "^Switch environment \\((.+?)\\)$",
+    "replacement": "切换环境 ($1)"
+  },
+  {
+    "regex": "^Select Environment \\((.+?)\\)$",
+    "replacement": "选择环境 ($1)"
+  },
+  {
+    "regex": "^Select Worktree \\((.+?)\\)$",
+    "replacement": "选择 Worktree ($1)"
+  },
+  {
+    "regex": "^SSH Config \\((\\d+)\\)$",
+    "replacement": "SSH 配置 ($1)"
+  },
+  {
+    "regex": "^Message queued\\.\\s*(\\d+)\\s+messages in queue\\.\\s*(?:Sends after background work finishes\\.|Sends after agent finishes working\\.)\\s*Actions available: Send Now, Edit, Delete\\.?$",
+    "replacement": "消息已排队（队列中共 $1 条），将在当前任务完成后发送。可执行：立即发送、编辑、删除。"
   }
 ]
