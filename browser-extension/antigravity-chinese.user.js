@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 远程访问中文汉化 (Remote Control Chinese Localization)
 // @namespace    https://github.com/wansong24/antigravity-chinese-skill
-// @version      4.6.0
+// @version      4.7.0
 // @description  为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供全自动简体中文汉化
 // @author       wansong24
 // @match        https://antigravity.google.com/*
@@ -4618,6 +4618,101 @@
     "Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).": "遵循标准 VS Code 快捷键且避免冲突（如 Ctrl+L 聚焦输入框、Ctrl+Shift+L 新建会话、Ctrl+Shift+A 选择器、Ctrl+Shift+, 设置）。",
     "Uses standalone Antigravity chords (e.g. ⌘I Focus Input, ⌘⇧O New Conversation, ⌘K Picker in chat, ⌘, Settings, ⌘[/] History). Replaces Go to Symbol (⌘⇧O) and Trigger Suggest (⌘I), and rebinds VS Code Settings to ⌘⌥,.": "使用独立 Antigravity 快捷键（如 ⌘I 聚焦输入框、⌘⇧O 新建会话、⌘K 会话选择器、⌘, 设置、⌘[/] 历史记录），并将 VS Code 设置重绑至 ⌘⌥,。",
     "Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.": "使用独立 Antigravity 快捷键（如 Ctrl+I 聚焦输入框、Ctrl+Shift+O 新建会话、Ctrl+K 会话选择器、Ctrl+, 设置、Ctrl+[/] 历史记录），并将 VS Code 设置重绑至 Ctrl+Alt+,。",
+    "Local Chrome": "本地 Chrome",
+    "Workspace Browser": "工作区浏览器",
+    "Open any web app or dev server in an isolated browser tab shared with the agent.": "在与智能体共享的隔离浏览器标签页中打开任意网页应用或本地开发服务器。",
+    "Shared control": "共享控制",
+    "Pages load without iframe restrictions. Take control at any time to pause the agent, or open a": "页面加载不受 iframe 限制。可随时接管以暂停智能体，或在站点需要个人登录或安全密钥时打开",
+    "tab when a site needs your personal sign-in or security key.": "标签页。",
+    "Open and control tabs from your own Chrome with your sign-ins, security key, and Split View.": "使用您自己的 Chrome 打开和控制标签页，保留个人登录态、安全密钥与分屏视图。",
+    "Your Chrome tabs": "您的 Chrome 标签页",
+    "Enter a URL above to open a tab here, attach an open tab from this window, or place it side-by-side with Split View.": "在上方输入网址即可在此打开标签页、附加当前窗口已打开的标签页，或通过分屏并排查看。",
+    "Blocked or slow to embed. Open it in": "页面禁止嵌入或加载缓慢，可改为打开于：",
+    "Browser is disabled by administrator": "浏览器功能已被管理员禁用",
+    "Browser is working": "浏览器执行中",
+    "No active browser session": "当前没有活跃的浏览器会话",
+    "Watch live": "实时观看",
+    ", Watch live": "，实时观看",
+    "Mute": "静音",
+    "Unmute": "取消静音",
+    "Mute Tab": "静音标签页",
+    "Unmute Tab": "取消标签页静音",
+    "Mute tab": "静音标签页",
+    "Unmute tab": "取消标签页静音",
+    "Pressing Space": "正在按下空格键",
+    "Scrolling up": "正在向上滚动",
+    "Scrolling left": "正在向左滚动",
+    "Scrolling right": "正在向右滚动",
+    "Opening": "正在打开",
+    "Mode": "模式",
+    "Choose model": "选择模型",
+    "About thinking effort": "关于思考强度",
+    "Out of quota": "配额已用完",
+    "Banked resets vault": "存量重置券金库",
+    "extra high": "超高",
+    "Reorder": "调整顺序",
+    "Failed to reorder queued messages": "调整排队消息顺序失败",
+    "Messages now send immediately. Configure in settings. Instead of queueing, try asking the agent to do something after the current task.": "消息现已改为立即发送（可在设置中修改）。无需排队，直接告诉智能体在当前任务完成后再执行即可。",
+    "Image and media attachments are not supported with /btw in remote conversations": "远程会话中使用 /btw 随手问时暂不支持附加图片或媒体文件",
+    "Message subagent": "给子智能体发消息",
+    "Side question message": "随手问消息",
+    "Ask a side question": "发起随手问",
+    "Open the Swarm UI": "打开群智协同 (Swarm) 界面",
+    "Conversation Link": "会话链接",
+    "Link copied": "已复制链接",
+    "Shared team agent": "共享团队智能体",
+    "Added plugins are available on your next message and sync across your desktop and remote sessions.": "新添加的插件将在您的下一条消息中生效，并在桌面端与远程会话间自动同步。",
+    "Added plugins are available in new conversations and sync across your desktop and remote sessions.": "新添加的插件将在新建会话中生效，并在桌面端与远程会话间自动同步。",
+    "Added customizations are available on your next message": "新添加的自定义配置将在您的下一条消息中生效",
+    "Available on your next message": "将在您的下一条消息中生效",
+    "Installed plugins sync across your desktop and remote sessions.": "已安装的插件会在您的桌面端与远程会话间自动同步。",
+    "Expand Plugins": "展开插件",
+    "Collapse Plugins": "收起插件",
+    "Accept an invitation to add the project to your sidebar.": "接受邀请即可将该项目添加到您的侧边栏。",
+    "Close project invitations popover": "关闭项目邀请弹窗",
+    "Admin": "管理员",
+    "1 invite": "1 个邀请",
+    "1 project invitation": "1 个项目邀请",
+    "Remove this conversation from its workspace?": "确定将此会话从当前工作区移除吗？",
+    "Remove this conversation from its project?": "确定将此会话从当前项目移除吗？",
+    "Manage workspace agent settings and permissions.": "管理工作区的智能体设置与权限。",
+    "Manage project agent settings and permissions.": "管理项目的智能体设置与权限。",
+    "Manage workspace settings.": "管理工作区设置。",
+    "Manage project settings.": "管理项目设置。",
+    "Code search is only available for local workspaces.": "代码搜索仅适用于本地工作区。",
+    "Remote skill storage limit reached.": "远端技能存储空间已达上限。",
+    "Too many environments created recently": "近期创建的环境数量过多",
+    "Hosted remote agents are disabled by your organization administrator.": "您的组织管理员已禁用托管远程智能体。",
+    "This service is disabled by your organization administrator.": "您的组织管理员已禁用此服务。",
+    "Unable to verify organization policy": "无法验证组织策略",
+    "Hosted remote agents are temporarily unavailable because your organization policy could not be verified. Please try again.": "由于无法验证组织策略，托管远程智能体暂时不可用，请重试。",
+    "No models are enabled by your organization policy. Contact your administrator to allow models.": "您的组织策略未启用任何模型，请联系管理员开放模型权限。",
+    "Host microphone capture failed": "宿主麦克风采集失败",
+    "Signed in to Gemini Enterprise": "已登录 Gemini Enterprise",
+    "Signed in with Google": "已通过 Google 登录",
+    "You can close this tab and return to your IDE.": "您现在可以关闭此标签页并返回 IDE。",
+    "Could not open folder:": "无法打开文件夹：",
+    "Couldn't pin conversation": "无法置顶会话",
+    "Couldn't unpin conversation": "无法取消置顶会话",
+    "Couldn't archive conversation": "无法归档会话",
+    "Couldn't restore conversation": "无法恢复会话",
+    "Couldn't mark as unread conversation": "无法将会话标记为未读",
+    "Couldn't move conversation": "无法移动会话",
+    "Couldn't set permissions for conversation": "无法设置会话权限",
+    "Couldn't rename conversation": "无法重命名会话",
+    "Couldn't delete conversation": "无法删除会话",
+    "Couldn't stop conversation": "无法停止会话",
+    "Couldn't respond to conversation": "无法回复会话",
+    "Couldn't revert conversation": "无法回退会话",
+    "Failed to pin conversation": "置顶会话失败",
+    "Failed to unpin conversation": "取消置顶会话失败",
+    "Failed to archive conversation": "归档会话失败",
+    "Failed to restore conversation": "恢复会话失败",
+    "Failed to mark as unread conversation": "标记会话为未读失败",
+    "Failed to move conversation": "移动会话失败",
+    "Failed to set permissions for conversation": "设置会话权限失败",
+    "Failed to add server:": "添加服务器失败：",
+    "Failed to start sign-in to": "启动以下服务登录失败：",
     "\"Allow remote debugging for this browser instance\"": "“为此浏览器实例允许远程调试”",
     "1 task running": "1 个运行中的任务",
     "A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.": "一种禁用所有安全屏障的高风险模式。智能体将以完全系统权限运行，自动执行所有终端命令，读写所有本地文件且不弹出审查提示。",
@@ -8363,6 +8458,94 @@
     {
       "regex": "^Message queued\\.\\s*(\\d+)\\s+messages in queue\\.\\s*(?:Sends after background work finishes\\.|Sends after agent finishes working\\.)\\s*Actions available: Send Now, Edit, Delete\\.?$",
       "replacement": "消息已排队（队列中共 $1 条），将在当前任务完成后发送。可执行：立即发送、编辑、删除。"
+    },
+    {
+      "regex": "^(\\d+)\\s+browser steps?$",
+      "replacement": "$1 个浏览器步骤"
+    },
+    {
+      "regex": "^(\\d+)\\s+invites?$",
+      "replacement": "$1 个邀请"
+    },
+    {
+      "regex": "^(\\d+)\\s+project invitations?$",
+      "replacement": "$1 个项目邀请"
+    },
+    {
+      "regex": "^Invited by @(.+)$",
+      "replacement": "由 @$1 邀请"
+    },
+    {
+      "regex": "^Decline invitation to\\s+(.+)$",
+      "replacement": "拒绝加入 $1 的邀请"
+    },
+    {
+      "regex": "^Accept invitation to\\s+(.+)$",
+      "replacement": "接受加入 $1 的邀请"
+    },
+    {
+      "regex": "^Joined\\s+(.+)$",
+      "replacement": "已加入 $1"
+    },
+    {
+      "regex": "^Declined invite to\\s+(.+)$",
+      "replacement": "已拒绝 $1 的邀请"
+    },
+    {
+      "regex": "^Failed to (?:accept|decline) invitation\\.?$",
+      "replacement": "处理项目邀请失败。"
+    },
+    {
+      "regex": "^(.+?), review project invitations$",
+      "replacement": "$1，查看项目邀请"
+    },
+    {
+      "regex": "^Out of quota\\s*·\\s*resets in\\s+(.+)$",
+      "replacement": "配额已用完 · $1 后重置"
+    },
+    {
+      "regex": "^Choose model for\\s+(.+)$",
+      "replacement": "为 $1 选择模型"
+    },
+    {
+      "regex": "^Thinking effort for\\s+(.+)$",
+      "replacement": "$1 的思考强度"
+    },
+    {
+      "regex": "^Models for\\s+(.+)$",
+      "replacement": "$1 可用模型"
+    },
+    {
+      "regex": "^Back to modes, choose model for\\s+(.+)$",
+      "replacement": "返回模式列表，为 $1 选择模型"
+    },
+    {
+      "regex": "^Moved queued message to position\\s+(\\d+)$",
+      "replacement": "已将排队消息移至第 $1 位"
+    },
+    {
+      "regex": "^Branch\\s+(.+?)\\s+no longer exists$",
+      "replacement": "分支 $1 已不存在"
+    },
+    {
+      "regex": "^Checked out in\\s+(.+)$",
+      "replacement": "已检出于 $1"
+    },
+    {
+      "regex": "^Remove context from\\s+(.+)$",
+      "replacement": "从 $1 移除上下文"
+    },
+    {
+      "regex": "^Failed to fetch directory contents:\\s*(.+)$",
+      "replacement": "获取目录内容失败：$1"
+    },
+    {
+      "regex": "^Failed to remove\\s+(.+):\\s*(.+)$",
+      "replacement": "移除 $1 失败：$2"
+    },
+    {
+      "regex": "^Failed to start sign-in to\\s+(.+):\\s*(.+)$",
+      "replacement": "启动 $1 登录失败：$2"
     }
   ]
 };

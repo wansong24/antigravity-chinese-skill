@@ -192,7 +192,7 @@ def install_patch():
             print(f"✅ 已完成 Gemini 内嵌版 Antigravity 汉化注入: {app_path}")
             count += 1
         except PermissionError:
-            if is_patched(agy_path):
+            if MARKER_START in prism_bytes:
                 print(f"ℹ️ Gemini 内嵌版已处于汉化状态: {app_path}")
             else:
                 print(f"ℹ️ 跳过 {app_path}（需在「系统设置 -> 隐私与安全性 -> App 管理」中授权后可修改第三方 App 包）")

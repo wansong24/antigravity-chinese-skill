@@ -273,7 +273,7 @@ function buildRemoteWebExtension() {
     const manifest = {
       manifest_version: 3,
       name: 'Antigravity Chinese Localization (远程访问与网页端中文汉化)',
-      version: '4.6.0',
+      version: '4.7.0',
       description: '为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供实时简体中文汉化',
       content_scripts: [
         {
@@ -306,7 +306,7 @@ function buildRemoteWebExtension() {
       '// ==UserScript==',
       '// @name         Antigravity 远程访问中文汉化 (Remote Control Chinese Localization)',
       '// @namespace    https://github.com/wansong24/antigravity-chinese-skill',
-      '// @version      4.6.0',
+      '// @version      4.7.0',
       '// @description  为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供全自动简体中文汉化',
       '// @author       wansong24',
       '// @match        https://antigravity.google.com/*',

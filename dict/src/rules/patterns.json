@@ -2446,5 +2446,93 @@
   {
     "regex": "^Message queued\\.\\s*(\\d+)\\s+messages in queue\\.\\s*(?:Sends after background work finishes\\.|Sends after agent finishes working\\.)\\s*Actions available: Send Now, Edit, Delete\\.?$",
     "replacement": "消息已排队（队列中共 $1 条），将在当前任务完成后发送。可执行：立即发送、编辑、删除。"
+  },
+  {
+    "regex": "^(\\d+)\\s+browser steps?$",
+    "replacement": "$1 个浏览器步骤"
+  },
+  {
+    "regex": "^(\\d+)\\s+invites?$",
+    "replacement": "$1 个邀请"
+  },
+  {
+    "regex": "^(\\d+)\\s+project invitations?$",
+    "replacement": "$1 个项目邀请"
+  },
+  {
+    "regex": "^Invited by @(.+)$",
+    "replacement": "由 @$1 邀请"
+  },
+  {
+    "regex": "^Decline invitation to\\s+(.+)$",
+    "replacement": "拒绝加入 $1 的邀请"
+  },
+  {
+    "regex": "^Accept invitation to\\s+(.+)$",
+    "replacement": "接受加入 $1 的邀请"
+  },
+  {
+    "regex": "^Joined\\s+(.+)$",
+    "replacement": "已加入 $1"
+  },
+  {
+    "regex": "^Declined invite to\\s+(.+)$",
+    "replacement": "已拒绝 $1 的邀请"
+  },
+  {
+    "regex": "^Failed to (?:accept|decline) invitation\\.?$",
+    "replacement": "处理项目邀请失败。"
+  },
+  {
+    "regex": "^(.+?), review project invitations$",
+    "replacement": "$1，查看项目邀请"
+  },
+  {
+    "regex": "^Out of quota\\s*·\\s*resets in\\s+(.+)$",
+    "replacement": "配额已用完 · $1 后重置"
+  },
+  {
+    "regex": "^Choose model for\\s+(.+)$",
+    "replacement": "为 $1 选择模型"
+  },
+  {
+    "regex": "^Thinking effort for\\s+(.+)$",
+    "replacement": "$1 的思考强度"
+  },
+  {
+    "regex": "^Models for\\s+(.+)$",
+    "replacement": "$1 可用模型"
+  },
+  {
+    "regex": "^Back to modes, choose model for\\s+(.+)$",
+    "replacement": "返回模式列表，为 $1 选择模型"
+  },
+  {
+    "regex": "^Moved queued message to position\\s+(\\d+)$",
+    "replacement": "已将排队消息移至第 $1 位"
+  },
+  {
+    "regex": "^Branch\\s+(.+?)\\s+no longer exists$",
+    "replacement": "分支 $1 已不存在"
+  },
+  {
+    "regex": "^Checked out in\\s+(.+)$",
+    "replacement": "已检出于 $1"
+  },
+  {
+    "regex": "^Remove context from\\s+(.+)$",
+    "replacement": "从 $1 移除上下文"
+  },
+  {
+    "regex": "^Failed to fetch directory contents:\\s*(.+)$",
+    "replacement": "获取目录内容失败：$1"
+  },
+  {
+    "regex": "^Failed to remove\\s+(.+):\\s*(.+)$",
+    "replacement": "移除 $1 失败：$2"
+  },
+  {
+    "regex": "^Failed to start sign-in to\\s+(.+):\\s*(.+)$",
+    "replacement": "启动 $1 登录失败：$2"
   }
 ]
