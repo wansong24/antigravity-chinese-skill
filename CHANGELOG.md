@@ -1,5 +1,17 @@
 # 版本更新日志 (Changelog)
 
+## v4.8.1 (2026-12-15)
+
+### 🛡️ 彻底根治 macOS 升级汉化时触发「已损坏，无法打开，你应该将它移到废纸篓」弹窗
+- **精准定位根因（`syspolicyd` `OSStatus -67054`）**：旧版 `cli.js` 在修改 `app.asar` 后、尚未执行外层 `codesign --force --deep` 封包重签前，直接在 `.app/Contents/Resources/bin/` 内部通过 `spawnSync` 执行了 `language_server --help` 启动探针，导致 macOS `Gatekeeper (syspolicyd)` 对半修改态的 `.app`（外层仍挂 Google 旧签名、内部 `app.asar` 已变更）立即发起校验并弹出 `“Antigravity”已损坏，无法打开。你应该将它移到废纸篓。`。
+- **三层根治修复 ([`cli.js`](./cli.js))**：
+  1. 将 `signMacBinaryAtomic` 的独立签名、签名校验与 `--help` 内核启动探针全部移至 `.app` 包外的 `os.tmpdir()` 执行，通过后再复制到同卷原子替换 `inode`，**彻底杜绝在半修改态 `.app` 内部执行任何进程**；
+  2. 为 `isMacBinarySignatureAndEntitlementsValid` 增加 `runProbe` 开关（默认 `false`），外层封包签名前仅做静态权限、签名与 JIT `entitlements` 校验，不再触发 `syspolicyd` 扫描；
+  3. 在 `syncMacAsarIntegrityAndSign` 执行外层深度重签前，自动清除 Google 官方残留的旧版装订公证票据 (`Contents/CodeResources`)，避免重签后 `CDHash` 与旧装订票据冲突。
+- 同步更新全套件及远程控制扩展版本号至 `v4.8.1`。
+
+---
+
 ## v4.8.0 (2026-12-15)
 
 ### ✨ 全面适配 Antigravity `2.41.1` 大版本更新（新增 658 条词条 + 28 组动态正则）

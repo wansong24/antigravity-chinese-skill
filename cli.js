@@ -273,7 +273,7 @@ function buildRemoteWebExtension() {
     const manifest = {
       manifest_version: 3,
       name: 'Antigravity Chinese Localization (远程访问与网页端中文汉化)',
-      version: '4.8.0',
+      version: '4.8.1',
       description: '为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供实时简体中文汉化',
       content_scripts: [
         {
@@ -306,7 +306,7 @@ function buildRemoteWebExtension() {
       '// ==UserScript==',
       '// @name         Antigravity 远程访问中文汉化 (Remote Control Chinese Localization)',
       '// @namespace    https://github.com/wansong24/antigravity-chinese-skill',
-      '// @version      4.8.0',
+      '// @version      4.8.1',
       '// @description  为 Google Antigravity 远程控制网页端 (antigravity.google.com / antigravity.google) 与云端 Web 视图提供全自动简体中文汉化',
       '// @author       wansong24',
       '// @match        https://antigravity.google.com/*',
@@ -1313,17 +1313,22 @@ function cleanMacBundleStrayFiles(resourcesDir) {
   } catch (_) {}
 }
 
-function isMacBinarySignatureAndEntitlementsValid(binPath) {
+function isMacBinarySignatureAndEntitlementsValid(binPath, options = {}) {
   if (os.platform() !== 'darwin' || !binPath || !fs.existsSync(binPath)) return false;
+  const { runProbe = false } = options;
   try {
     const mode = fs.statSync(binPath).mode & 0o777;
     if (mode !== 0o755) return false;
     execSync(`/usr/bin/codesign --verify --verbose=2 "${binPath}"`, { stdio: 'ignore' });
     const entOut = execSync(`/usr/bin/codesign -d --entitlements - "${binPath}" 2>&1`, { encoding: 'utf8' });
     if (!entOut.includes('com.apple.security.cs.allow-jit')) return false;
-    const { spawnSync } = require('child_process');
-    const probe = spawnSync(binPath, ['--help'], { timeout: 3500, stdio: 'ignore' });
-    if (probe.signal === 'SIGKILL' || probe.status === 137) return false;
+    // 重要：禁止在外层 .app 尚未完成 codesign --deep 封包前直接执行 .app 内部二进制，
+    // 否则 macOS syspolicyd 会以旧官方签名对半修改态 .app 发起 Gatekeeper 扫描，触发 OSStatus -67054“已损坏，无法打开”弹窗！
+    if (runProbe) {
+      const { spawnSync } = require('child_process');
+      const probe = spawnSync(binPath, ['--help'], { timeout: 3500, stdio: 'ignore' });
+      if (probe.signal === 'SIGKILL' || probe.status === 137) return false;
+    }
     return true;
   } catch (_) {
     return false;
@@ -1333,13 +1338,16 @@ function isMacBinarySignatureAndEntitlementsValid(binPath) {
 function signMacBinaryAtomic(binPath, bufOrNull = null, identifier = 'language_server') {
   if (os.platform() !== 'darwin' || !binPath) return false;
   const binDir = path.dirname(binPath);
-  const tmpBinPath = path.join(binDir, `.${path.basename(binPath)}.tmp.${process.pid}.${Date.now()}`);
-  const entPlistPath = path.join(os.tmpdir(), `agy_ls_ent_${process.pid}_${Date.now()}.plist`);
+  const stamp = `${process.pid}_${Date.now()}`;
+  // 在 os.tmpdir()（.app 包外）完成签名与内核启动探针，彻底避免在半修改态 .app 内部执行二进制触发 syspolicyd Gatekeeper 误报！
+  const probeBinPath = path.join(os.tmpdir(), `.${path.basename(binPath)}.probe.${stamp}`);
+  const tmpBinPath = path.join(binDir, `.${path.basename(binPath)}.tmp.${stamp}`);
+  const entPlistPath = path.join(os.tmpdir(), `agy_ls_ent_${stamp}.plist`);
   try {
     const buf = bufOrNull || fs.readFileSync(binPath);
-    // 1. 写入全新临时文件（分配独立新 inode，绝不原地覆写正在运行的进程内存映射页）
-    fs.writeFileSync(tmpBinPath, buf, { mode: 0o755 });
-    fs.chmodSync(tmpBinPath, 0o755);
+    // 1. 写入包外临时探针文件
+    fs.writeFileSync(probeBinPath, buf, { mode: 0o755 });
+    fs.chmodSync(probeBinPath, 0o755);
 
     // 2. 写入标准 JIT 权限声明（确保 V8/Go 运行时与原版权限 100% 一致）
     const entXml = [
@@ -1354,37 +1362,39 @@ function signMacBinaryAtomic(binPath, bufOrNull = null, identifier = 'language_s
     ].join('\n');
     fs.writeFileSync(entPlistPath, entXml, 'utf8');
 
-    // 3. 对临时文件执行独立代码签名
+    // 3. 对包外临时文件执行独立代码签名
     const signer = resolveMacSigningIdentity();
     try {
-      execSync(`/usr/bin/codesign --force --entitlements "${entPlistPath}" -i "${identifier}" --sign "${signer.id}" "${tmpBinPath}"`, { stdio: 'ignore' });
+      execSync(`/usr/bin/codesign --force --entitlements "${entPlistPath}" -i "${identifier}" --sign "${signer.id}" "${probeBinPath}"`, { stdio: 'ignore' });
     } catch (_) {
-      execSync(`/usr/bin/codesign --force --entitlements "${entPlistPath}" -i "${identifier}" --sign - "${tmpBinPath}"`, { stdio: 'ignore' });
+      execSync(`/usr/bin/codesign --force --entitlements "${entPlistPath}" -i "${identifier}" --sign - "${probeBinPath}"`, { stdio: 'ignore' });
     }
     try {
-      execSync(`/usr/bin/xattr -c "${tmpBinPath}"`, { stdio: 'ignore' });
+      execSync(`/usr/bin/xattr -c "${probeBinPath}"`, { stdio: 'ignore' });
     } catch (_) {}
 
-    // 4. 替换前强制执行签名校验 + 真实内核启动探针（若触发 SIGKILL 则立即熔断中止，绝不替换原文件）
-    execSync(`/usr/bin/codesign --verify --verbose=2 "${tmpBinPath}"`, { stdio: 'ignore' });
+    // 4. 在 .app 包外强制执行签名校验 + 真实内核启动探针（绝不触碰半修改态 .app 的 Gatekeeper 评估！）
+    execSync(`/usr/bin/codesign --verify --verbose=2 "${probeBinPath}"`, { stdio: 'ignore' });
     const { spawnSync } = require('child_process');
-    const probe = spawnSync(tmpBinPath, ['--help'], { timeout: 3500, stdio: 'ignore' });
+    const probe = spawnSync(probeBinPath, ['--help'], { timeout: 3500, stdio: 'ignore' });
     if (probe.signal === 'SIGKILL' || probe.status === 137) {
       throw new Error('macOS 内核启动探针检测到 SIGKILL，已触发安全熔断');
     }
 
-    // 5. 原子重命名替换（新 inode 立即生效，且正在运行的旧进程继续持有旧 inode 零中断）
+    // 5. 复制到目标同卷目录分配全新 inode 并原子替换（确保正在运行的旧进程继续持有旧 inode 零中断）
+    fs.copyFileSync(probeBinPath, tmpBinPath);
+    fs.chmodSync(tmpBinPath, 0o755);
+    execSync(`/usr/bin/codesign --verify --verbose=2 "${tmpBinPath}"`, { stdio: 'ignore' });
     fs.renameSync(tmpBinPath, binPath);
     return true;
   } catch (err) {
     console.warn(`⚠️ [macOS 安全守卫] 二进制原子重签名跳过 (${ err.message })，已完整保留原文件。`);
     return false;
   } finally {
-    if (fs.existsSync(tmpBinPath)) {
-      try { fs.rmSync(tmpBinPath, { force: true }); } catch (_) {}
-    }
-    if (fs.existsSync(entPlistPath)) {
-      try { fs.rmSync(entPlistPath, { force: true }); } catch (_) {}
+    for (const p of [probeBinPath, tmpBinPath, entPlistPath]) {
+      if (fs.existsSync(p)) {
+        try { fs.rmSync(p, { force: true }); } catch (_) {}
+      }
     }
   }
 }
@@ -1546,6 +1556,14 @@ function syncMacAsarIntegrityAndSign(asarPath) {
         execSync(`/usr/libexec/PlistBuddy -c "Set :ElectronAsarIntegrity:Resources/app.asar:hash ${headerHash}" "${plistPath}"`, { stdio: 'ignore' });
       } catch (_) {}
     }
+
+    // 3.5 移除官方旧版装订公证票据 (Contents/CodeResources)，避免重签后 CDHash 不匹配导致 Gatekeeper 误报
+    const stapledTicketPath = path.join(appPath, 'Contents', 'CodeResources');
+    try {
+      if (fs.existsSync(stapledTicketPath) && fs.lstatSync(stapledTicketPath).isFile()) {
+        fs.rmSync(stapledTicketPath, { force: true });
+      }
+    } catch (_) {}
 
     // 4. 对整个 .app Bundle 执行深度重签（此时 CodeResources 会将已签名的 language_server 与最新 app.asar 一并合法封存）
     const signer = resolveMacSigningIdentity();
