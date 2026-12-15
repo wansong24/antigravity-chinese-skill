@@ -2534,5 +2534,117 @@
   {
     "regex": "^Failed to start sign-in to\\s+(.+):\\s*(.+)$",
     "replacement": "启动 $1 登录失败：$2"
+  },
+  {
+    "regex": "^Plugins environment:\\s*(.+?)\\s*\\(Offline\\)$",
+    "replacement": "插件运行环境：$1（离线）"
+  },
+  {
+    "regex": "^Plugins environment:\\s*(.+)$",
+    "replacement": "插件运行环境：$1"
+  },
+  {
+    "regex": "^Zoom final result of\\s+(.+)$",
+    "replacement": "放大 $1 的最终结果"
+  },
+  {
+    "regex": "^Final result screenshot of\\s+(.+?)\\s*—\\s*(.+)$",
+    "replacement": "$1 最终结果截图 — $2"
+  },
+  {
+    "regex": "^Mode:\\s*(.+)$",
+    "replacement": "模式：$1"
+  },
+  {
+    "regex": "^Preparing tool calls\\s*\\((\\d+)\\)$",
+    "replacement": "正在准备工具调用 ($1)"
+  },
+  {
+    "regex": "^Imported\\s+(\\d+)\\s+items? into Antigravity\\.?$",
+    "replacement": "已成功导入 $1 项配置到 Antigravity。"
+  },
+  {
+    "regex": "^Moved queued message to position\\s+(\\d+)\\s+of\\s+(\\d+)$",
+    "replacement": "已将排队消息移至第 $1 / $2 位"
+  },
+  {
+    "regex": "^Combined attachments can't exceed\\s+(.+?)\\s+per message\\.?$",
+    "replacement": "单条消息的所有附件总大小不能超过 $1。"
+  },
+  {
+    "regex": "^\"(.+?)\" exceeds the\\s+(.+?)\\s+MB file size limit$",
+    "replacement": "“$1”超出了 $2 MB 的单文件大小上限"
+  },
+  {
+    "regex": "^The folder \"(.+?)\" exceeds the\\s+(\\d+)\\s+file upload limit\\.?$",
+    "replacement": "文件夹“$1”超出了最多上传 $2 个文件的限制。"
+  },
+  {
+    "regex": "^The folder \"(.+?)\" is nested deeper than\\s+(\\d+)\\s+levels?\\.?$",
+    "replacement": "文件夹“$1”的嵌套层级超过了 $2 层上限。"
+  },
+  {
+    "regex": "^File name must be at most\\s+(\\d+)\\s+characters$",
+    "replacement": "文件名长度不能超过 $1 个字符"
+  },
+  {
+    "regex": "^File name \"(.+?)\" is not allowed$",
+    "replacement": "不允许使用文件名“$1”"
+  },
+  {
+    "regex": "^Server domain is not allowed for this plugin\\. Allowed domains:\\s*(.+?)\\.?$",
+    "replacement": "此插件不允许使用该服务器域名。允许的域名：$1。"
+  },
+  {
+    "regex": "^Couldn't open\\s+(.+)$",
+    "replacement": "无法打开 $1"
+  },
+  {
+    "regex": "^(.+?)\\s+is no longer open$",
+    "replacement": "$1 已关闭"
+  },
+  {
+    "regex": "^(.+?)\\s+is unavailable\\.?$",
+    "replacement": "$1 当前不可用。"
+  },
+  {
+    "regex": "^(.+?)\\s+blocked by organization policy$",
+    "replacement": "$1 已被组织策略阻止"
+  },
+  {
+    "regex": "^This project was created for the\\s+(.+?)\\s+automation\\.?$",
+    "replacement": "此项目是为「$1」自动化任务创建的。"
+  },
+  {
+    "regex": "^Pushed\\s+(\\d+)\\s+commits? to\\s+(.+?)\\.?$",
+    "replacement": "已推送 $1 个提交至 $2。"
+  },
+  {
+    "regex": "^(\\d+)\\s+of\\s+(\\d+)\\s+steps done$",
+    "replacement": "已完成 $1 / $2 个步骤"
+  },
+  {
+    "regex": "^(\\d+)/(\\d+)\\s+steps$",
+    "replacement": "$1/$2 步"
+  },
+  {
+    "regex": "^Uploading\\s+(.+?)\\.\\.\\.$",
+    "replacement": "正在上传 $1..."
+  },
+  {
+    "regex": "^Couldn't load saved credentials:\\s*(.+)$",
+    "replacement": "无法加载已保存的凭据：$1"
+  },
+  {
+    "regex": "^Are you sure you want to delete\\s+(.+?)\\?$",
+    "replacement": "确定要删除 $1 吗？"
+  },
+  {
+    "regex": "^Blocked or slow to embed\\. Open it in\\s+(.+?)\\s+instead\\.?$",
+    "replacement": "页面禁止嵌入或加载缓慢，请改为在 $1 中打开。"
+  },
+  {
+    "regex": "^Expand threads for\\s+(.+)$",
+    "replacement": "展开 $1 的话题"
   }
 ]

@@ -1,5 +1,17 @@
 # 版本更新日志 (Changelog)
 
+## v4.8.0 (2026-12-15)
+
+### ✨ 全面适配 Antigravity `2.41.1` 大版本更新（新增 658 条词条 + 28 组动态正则）
+词库总规模跃升至 **6,647 条精确词条 + 662 组动态正则**，在适配 `2.41.1`（`+611 KB` 前端新增，官方首次内建 16 国语言 `i18n/` 资源架构）的基础上，深度补齐官方简中包尚未翻完的 147 条全新界面文案，并无损吸收 511 条官方多词对齐译文：
+- **一键迁移其他 AI 编程工具配置 (`Migrate your stuff?` / `Import to Antigravity`)**：完整汉化自动扫描并导入 `Claude Code`、`OpenAI Codex` 与 `Cursor` 的规则、技能、MCP 服务器与本地会话全流程；
+- **实时浏览器元素点选器 (`Add a page element to chat`) & 高风险操作拦截**：完整汉化网页元素拾取、方向键定位、`High-stakes browser action` 与外部跳转拦截提示；
+- **上下文窗口指示器 (`Context window indicator`)、悬浮输入框 (`Floating chat input`) 与成果截图缩放**：完整汉化发送按钮旁上下文占用提示、侧边栏最大化悬浮输入栏、表格全屏展开 (`Expand table`) 及已完成应用成果截图预览；
+- **`Google Drive` 超大文件上传指引 (`Use @drive`) & Hooks 生命周期可视化说明**：完整汉化超大文件夹引导至 Drive 引用、`Runs before/after tool calls`、`Runs on every user prompt`、企业 MCP 白名单与服务器 URL 严格校验提示；
+- **官方多语言灰度无缝兼容**：`2.41.1` 官方原生 `i18n/zh-CN.json` 当前仍处于 `enable-i18n` 灰度且遗漏最新 147+ 条文案；无论官方开关是否启用，本补丁均能完整覆盖界面、Electron 原生菜单、`language_server` 中文会话标题、远程网页扩展及 `Gemini.app` 内嵌版，同步更新至 `v4.8.0`。
+
+---
+
 ## v4.7.0 (2026-12-13)
 
 ### ✨ 全面适配 Antigravity `2.40.0` 最新版本（新增 95 条精选词条 + 22 组动态正则）
