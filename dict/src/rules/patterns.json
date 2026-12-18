@@ -2646,5 +2646,77 @@
   {
     "regex": "^Expand threads for\\s+(.+)$",
     "replacement": "展开 $1 的话题"
+  },
+  {
+    "regex": "^Allow for\\s+(\\d+)\\s+minutes?$",
+    "replacement": "允许 $1 分钟"
+  },
+  {
+    "regex": "^Expires in\\s+(.+)$",
+    "replacement": "$1 后过期"
+  },
+  {
+    "regex": "^Zoom\\s+(.+?),\\s*reset to fit$",
+    "replacement": "缩放 $1，点击重置适应窗口"
+  },
+  {
+    "regex": "^Using computer\\s*·\\s*(.+?)\\s*·\\s*Thinking…$",
+    "replacement": "正在操控电脑 · $1 · 思考中…"
+  },
+  {
+    "regex": "^Using computer\\s*·\\s*(.+?)\\s*·\\s*(.+?)\\s*\\((\\d+)s\\)$",
+    "replacement": "正在操控电脑 · $1 · $2（$3 秒）"
+  },
+  {
+    "regex": "^Using computer\\s*·\\s*(.+?)\\s*\\((\\d+)s\\)$",
+    "replacement": "正在操控电脑 · $1（$2 秒）"
+  },
+  {
+    "regex": "^Using computer\\s*\\((\\d+)s\\)$",
+    "replacement": "正在操控电脑（$1 秒）"
+  },
+  {
+    "regex": "^Signed by\\s+(.+)$",
+    "replacement": "签名者：$1"
+  },
+  {
+    "regex": "^Resuming environment to load\\s+(.+)$",
+    "replacement": "正在恢复环境以加载 $1"
+  },
+  {
+    "regex": "^Updated\\s+(\\d+)\\s+plugins?$",
+    "replacement": "已更新 $1 个插件"
+  },
+  {
+    "regex": "^(\\d+)\\s+auto-updated$",
+    "replacement": "$1 个已自动更新"
+  },
+  {
+    "regex": "^(\\d+)\\s+updates? available$",
+    "replacement": "有 $1 项可用更新"
+  },
+  {
+    "regex": "^Connected\\s+(\\d+)\\s+hrs? ago$",
+    "replacement": "$1 小时前连接"
+  },
+  {
+    "regex": "^Connected\\s+(\\d+)\\s+mins? ago$",
+    "replacement": "$1 分钟前连接"
+  },
+  {
+    "regex": "^Your network blocked voice dictation\\. Ask your admin to exempt\\s+(.+?)\\s+from TLS inspection\\.?$",
+    "replacement": "您的网络拦截了语音听写，请联系管理员将 $1 加入 TLS 检测豁免列表。"
+  },
+  {
+    "regex": "^Imported\\s+(\\d+)\\s+cookies? from Chrome\\s+(.+?)\\.?$",
+    "replacement": "已从 Chrome（$2）导入 $1 条 Cookie。"
+  },
+  {
+    "regex": "^Imported\\s+(\\d+)\\s+cookies? for\\s+(.+?)\\s+from Chrome\\s+(.+?)\\.?$",
+    "replacement": "已从 Chrome（$3）为 $2 导入 $1 条 Cookie。"
+  },
+  {
+    "regex": "^Imported\\s+(\\d+)\\s+cookies? for\\s+(.+?)\\s+from Chrome\\.?$",
+    "replacement": "已从 Chrome 为 $2 导入 $1 条 Cookie。"
   }
 ]

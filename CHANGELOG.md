@@ -1,5 +1,19 @@
 # 版本更新日志 (Changelog)
 
+## v4.9.0 (2026-12-18)
+
+### ✨ 全面适配 Antigravity `2.42.0` 大版本更新（新增 162 条词条 + 18 组动态正则）
+词库总规模跃升至 **6,809 条精确词条 + 680 组动态正则**，在适配 `Antigravity 2.42.0`（`+532.1 KB` 前端新增，官方 `i18n/` 词库从 `6,957` 扩充至 `7,311` 条）及 `agy CLI 1.6.0` 的基础上，补齐官方简中包尚未翻译的 79 条全新界面文案，并无损吸收 83 条官方多词对齐译文：
+- **远程控制一次性 10 位配对码与设备管理 (`Pair a new device` / `10-digit pairing code` / `Remote devices connected` / `Unpair`)**：完整汉化单次有效配对码与二维码链接生成、使用任一即双方失效说明、过期重生成、设备连接时间动态提示（`Connected N mins/hrs ago`）及解绑确认与失败提示；
+- **停止当前轮次并立即发送 (`Stop & send`) 与 `Tab` 建议采纳**：完整汉化运行中途打断并立即发出新消息 (`Stop current turn and send now`)、采纳补全建议 (`Accept suggestion (Tab)`) 以及任务取消失败提示；
+- **`Gemini` 原生音频直听与听写诊断 (`Native audio dictation`)**：完整汉化 `Gemini` 直接聆听录音开关说明，以及语音听写繁忙、许可证受限、账单异常、配额耗尽、网络 `HTTP/2` / `TLS` 检测拦截豁免提示；
+- **插件与组合包自动更新、自定义 `MCP` 服务器与 `OAuth` 客户端**：完整汉化 `N updates available`、`N auto-updated`、`Updated N plugins`、启用前审查 `Hooks` (`Needs review`)、插件视图不可用引导、添加自定义 `MCP` 服务器（`Add custom MCP server`）与自有 `OAuth` 客户端配置；
+- **独立「权限」设置页 (`Settings → Permissions`) 与暂停环境一键恢复加载**：完整汉化 `Permissions & domains` 统一网站访问清单说明、通用/语音设置副标题，以及暂停会话环境中点击恢复加载 `PDF`、图片、录音、音频、媒体与产物的全套交互；
+- **电脑操控与浏览器协同、沙箱回溯及 `Chrome` 多配置 Cookie 导入**：完整汉化 `Using browser and computer`、`Using computer · Thinking…`、计时与 `Allow for N minutes`、签名者展示 (`Signed by ...` / `Unverified signature`)、在新沙箱中根据代码库状态回溯对话 (`Fork in New Sandbox`) 以及按 `Chrome` 配置文件导入 Cookie 的动态提示；
+- **全生态同步**：同步验证 `2.42.0` 主进程 `dist/utils.js` 与 `dist/main.js` 双重钩子、沿用 `v4.8.1` 的零 Gatekeeper 弹窗隔离探针与旧票据清理签名链路，同步更新远程控制浏览器扩展包、油猴脚本及 `Gemini.app` 内嵌补丁至 `v4.9.0`。
+
+---
+
 ## v4.8.1 (2026-12-15)
 
 ### 🛡️ 彻底根治 macOS 升级汉化时触发「已损坏，无法打开，你应该将它移到废纸篓」弹窗
