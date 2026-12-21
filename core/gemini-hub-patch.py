@@ -121,15 +121,20 @@ def install_patch():
             orig_zf = zipfile.ZipFile(io.BytesIO(data[zip_start:zip_end]), "r")
             prism_bytes = orig_zf.read("prism_bundle.js")
             bak_path = os.path.join(BACKUP_DIR, "gemini-agy.bak")
-            if MARKER_START not in prism_bytes and not os.path.exists(bak_path):
+            if MARKER_START not in prism_bytes:
                 shutil.copy2(agy_path, bak_path)
 
             import copy
-            orig_entries = [(info, orig_zf.read(info.filename)) for info in orig_zf.infolist()]
+            PAD_ENTRY_NAME = "__agy_i18n_pad__.txt"
+            orig_entries = [
+                (info, orig_zf.read(info.filename))
+                for info in orig_zf.infolist()
+                if info.filename != PAD_ENTRY_NAME
+            ]
 
-            def build_repacked_zip(shrink_set):
+            def build_repacked_zip(shrink_set, level=9, pad_bytes=0):
                 buf = io.BytesIO()
-                with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as new_zf:
+                with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=level) as new_zf:
                     for info, content in orig_entries:
                         if info.filename == "prism_bundle.js":
                             if MARKER_START in content and MARKER_END in content:
@@ -144,15 +149,25 @@ def install_patch():
                             copy.copy(info),
                             content,
                             compress_type=info.compress_type,
-                            compresslevel=9 if info.compress_type == zipfile.ZIP_DEFLATED else None,
+                            compresslevel=level if info.compress_type == zipfile.ZIP_DEFLATED else None,
                         )
+                    if pad_bytes > 0:
+                        pad_info = zipfile.ZipInfo(PAD_ENTRY_NAME)
+                        pad_info.compress_type = zipfile.ZIP_STORED
+                        new_zf.writestr(pad_info, b" " * pad_bytes, compress_type=zipfile.ZIP_STORED)
                 return bytearray(buf.getvalue())
 
-            shrink_set = set(BLOATED_SVGS)
-            raw_zip = build_repacked_zip(shrink_set)
+            # 1. 优先不精简任何图标、以最高压缩比打包，尽量保留全部原版静态资源
+            shrink_set = set()
+            level = 9
+            raw_zip = build_repacked_zip(shrink_set, level=level)
             diff = target_len - len(raw_zip)
 
-            # 若词库增长导致内嵌 ZIP 略微超出原始槽位，自动按压缩体积从大到小精简低频文件图标以腾出字节空间
+            # 2. 若仍超出原始槽位（diff < 0），先精简内置冗余大体积 SVG，再按压缩体积从大到小自适应精简低频图标
+            if diff < 0:
+                shrink_set.update(BLOATED_SVGS)
+                raw_zip = build_repacked_zip(shrink_set, level=level)
+                diff = target_len - len(raw_zip)
             if diff < 0:
                 extra_svgs = sorted(
                     (
@@ -166,10 +181,27 @@ def install_patch():
                 )
                 for _, svg_name in extra_svgs:
                     shrink_set.add(svg_name)
-                    raw_zip = build_repacked_zip(shrink_set)
+                    raw_zip = build_repacked_zip(shrink_set, level=level)
                     diff = target_len - len(raw_zip)
                     if diff >= 0:
                         break
+
+            # 3. 若重打包后反而比原始槽位小超过 65535 字节（例如新版内置多语言 JSON 被更高压缩比压小），
+            #    先尝试降低压缩级别自然贴近原长；若仍大于 65535，则添加无压缩占位条目精确补足，再由 EOCD 注释对齐剩余字节
+            if diff > 65535:
+                for try_level in (6, 4, 2, 1):
+                    cand = build_repacked_zip(shrink_set, level=try_level)
+                    cand_diff = target_len - len(cand)
+                    if 0 <= cand_diff <= 65535:
+                        raw_zip, diff, level = cand, cand_diff, try_level
+                        break
+                    elif cand_diff > 65535 and cand_diff < diff:
+                        raw_zip, diff, level = cand, cand_diff, try_level
+            if diff > 65535:
+                # 单个 ZIP_STORED 条目头部开销约 110 字节，预留 ~200 字节交由 EOCD 注释做最终精确对齐
+                pad_size = diff - 256
+                raw_zip = build_repacked_zip(shrink_set, level=level, pad_bytes=pad_size)
+                diff = target_len - len(raw_zip)
 
             if not (0 <= diff <= 65535):
                 raise RuntimeError(f"ZIP 对齐差值超出范围: {diff}")
