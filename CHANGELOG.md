@@ -1,5 +1,19 @@
 # 版本更新日志 (Changelog)
 
+## v4.10.0 (2026-12-23)
+
+### ✨ 全面适配 Antigravity `2.43.0` 大版本更新与 `agy CLI 1.6.2`（新增 145 条词条 + 57 组动态正则）
+词库总规模跃升至 **6,954 条精确词条 + 737 组动态正则**，全面覆盖 `Antigravity 2.43.0`（`+323.3 KB` 前端新增，官方 `i18n/` 词库从 `7,311` 扩充至 `7,577` 条）的全新特性，补齐官方简中未译的 10 条节日与 PDF 查看器文案，并无损吸收 135 条官方多词对齐译文及 57 组动态正则：
+- **云端对话直连本机设备 (`Allow cloud conversations to access this device`)**：完整汉化云端会话复用本地终端权限与沙箱设置运行命令、设备可用状态 (`Available to your cloud conversations as ...`)、远程电脑权限加载与修改失败提示；
+- **自定义第三方插件市场 (`Your marketplaces` / `Add marketplace`)**：完整汉化内置与自添加插件市场管理、未同步提示、同步时间与维护者信息（`$PLUGINS$ · Synced $TIME$` / `Maintained by ...`）以及添加失败报错；
+- **跨会话记忆 (`Saved memories`) 与智能体「回复语言 (`Response Language`)」设置**：完整汉化跨本地对话记住偏好设置说明、智能体回复首选语言设置及系统语言自动匹配提示；
+- **节日限额重置礼遇 (`Holiday gift` / `A holiday reset, on us`)**：完整汉化节日配额重置通知卡片（`Your Gemini usage limits have been reset!` / `Enjoy the reset! Happy holidays.`）及节日帽显示/隐藏开关 (`Hide holiday hat`)；
+- **内嵌音视频播放器与 PDF 查看器 (`Play/Pause/Seek/Mute/Unmute/Expand video & audio` / `Loading PDF viewer`)**：完整汉化播放倍速、循环播放、按域名按需加载外部图片/音视频提示（`Click to load video/audio from ...` / `Loaded image/audio/video from ...`）及 PDF 查看器加载/失败提示；
+- **新版 5 小时 / 每周 / 每日限额与超额计费提示、云端稀疏检出 (`Git ref` / `Sparse paths`) 与工作区自定义排序**：完整汉化全套限额刷新倒计时、随用随付超额用量提示、`/env-setup` 独立云端环境说明、终端超链接跳转安全确认及精确 DNS 主机名校验提示；
+- **全生态同步**：验证 `2.43.0` 主进程 `dist/utils.js` 与 `dist/main.js` 双重注入钩子完全兼容，沿用零 Gatekeeper 弹窗隔离签名链路，同步更新远程控制浏览器扩展包、油猴脚本及 `Gemini.app` 内嵌补丁至 `v4.10.0`。
+
+---
+
 ## v4.9.1 (2026-12-22)
 
 ### 🔧 修复 `Gemini.app` 新版内嵌 ZIP 正向字节对齐超限问题 & 适配 `agy CLI 1.6.1`

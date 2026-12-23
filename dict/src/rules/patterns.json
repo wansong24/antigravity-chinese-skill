@@ -2718,5 +2718,233 @@
   {
     "regex": "^Imported\\s+(\\d+)\\s+cookies? for\\s+(.+?)\\s+from Chrome\\.?$",
     "replacement": "已从 Chrome 为 $2 导入 $1 条 Cookie。"
+  },
+  {
+    "regex": "^(.+?) has not synced yet\\. Its plugins show up here once it has\\.$",
+    "replacement": "$1 尚未同步，同步后其中的插件将显示在此处。"
+  },
+  {
+    "regex": "^You have hit your weekly limit, it refreshes in (.+?)\\. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+    "replacement": "您已达到每周限额，将在 $1 后刷新。若使用受支持的付费方案，期间可使用 AI 积分或升级至更高档位。"
+  },
+  {
+    "regex": "^You have hit your weekly limit, the 5-hour limit does not currently apply\\. Your weekly limit will fully refresh in (.+?)\\.$",
+    "replacement": "您已达到每周限额，当前不适用 5 小时限额。您的每周限额将在 $1 后完全刷新。"
+  },
+  {
+    "regex": "^You have hit your weekly limit, it refreshes in (.+?)\\. Contact your administrator for pay-as-you-go overages\\.$",
+    "replacement": "您已达到每周限额，将在 $1 后刷新。如需随用随付超额用量，请联系管理员。"
+  },
+  {
+    "regex": "^You have used some of your weekly limit, it will fully refresh in (.+?)\\.$",
+    "replacement": "您已使用部分每周限额，将在 $1 后完全刷新。"
+  },
+  {
+    "regex": "^You have used some of your 5-hour limit, it will fully refresh in (.+?)\\.$",
+    "replacement": "您已使用部分 5 小时限额，将在 $1 后完全刷新。"
+  },
+  {
+    "regex": "^You have hit your 5-hour limit, it will refresh in (.+?)\\. If on a supported paid plan, you can use AI credits in the interim\\.$",
+    "replacement": "您已达到 5 小时限额，将在 $1 后刷新。若使用受支持的付费方案，期间可使用 AI 积分。"
+  },
+  {
+    "regex": "^You have hit your 5-hour limit, so the weekly limit does not currently apply\\. Your 5-hour limit will refresh in (.+?)\\.$",
+    "replacement": "您已达到 5 小时限额，当前不适用每周限额。您的 5 小时限额将在 $1 后刷新。"
+  },
+  {
+    "regex": "^You have hit your 5-hour limit, it will refresh in (.+?)\\. Contact your administrator for pay-as-you-go overages\\.$",
+    "replacement": "您已达到 5 小时限额，将在 $1 后刷新。如需随用随付超额用量，请联系管理员。"
+  },
+  {
+    "regex": "^Your daily limit refreshes in (.+?)\\.$",
+    "replacement": "您的每日限额将在 $1 后刷新。"
+  },
+  {
+    "regex": "^Billing is not enabled for your organization\\. Please ask your administrator to review billing in the Gemini Admin Console at (.+?)\\.$",
+    "replacement": "您所在组织尚未启用结算功能。请联系管理员前往 Gemini 管理控制台 ($1) 检查结算设置。"
+  },
+  {
+    "regex": "^Loaded video from (.+)$",
+    "replacement": "已从 $1 加载视频"
+  },
+  {
+    "regex": "^Loaded audio from (.+)$",
+    "replacement": "已从 $1 加载音频"
+  },
+  {
+    "regex": "^Loaded image from (.+)$",
+    "replacement": "已从 $1 加载图片"
+  },
+  {
+    "regex": "^Click to load video from (.+)$",
+    "replacement": "点击从 $1 加载视频"
+  },
+  {
+    "regex": "^Click to load audio from (.+)$",
+    "replacement": "点击从 $1 加载音频"
+  },
+  {
+    "regex": "^Click to load from (.+)$",
+    "replacement": "点击从 $1 加载"
+  },
+  {
+    "regex": "^(.+?) · Synced (.+)$",
+    "replacement": "$1 · 上次同步：$2"
+  },
+  {
+    "regex": "^Synced (.+)$",
+    "replacement": "上次同步：$1"
+  },
+  {
+    "regex": "^(.+?) · Maintained by (.+)$",
+    "replacement": "$1 · 由 $2 维护"
+  },
+  {
+    "regex": "^Marketplace:\\s*(.+)$",
+    "replacement": "插件市场：$1"
+  },
+  {
+    "regex": "^Could not add marketplace:\\s*(.+)$",
+    "replacement": "无法添加插件市场：$1"
+  },
+  {
+    "regex": "^Available to your cloud conversations as (.+)$",
+    "replacement": "可供云端对话使用（显示为 $1）"
+  },
+  {
+    "regex": "^(.+?) permissions are unavailable$",
+    "replacement": "$1 的权限不可用"
+  },
+  {
+    "regex": "^Loading (.+?) permissions…$",
+    "replacement": "正在加载 $1 的权限…"
+  },
+  {
+    "regex": "^Change permissions on (.+)$",
+    "replacement": "在 $1 上更改权限"
+  },
+  {
+    "regex": "^(.+?) Permissions$",
+    "replacement": "$1 的权限"
+  },
+  {
+    "regex": "^Playback speed\\s+(.+)$",
+    "replacement": "播放速度 $1"
+  },
+  {
+    "regex": "^Models within this group:\\s*(.+)$",
+    "replacement": "此分组中的模型：$1"
+  },
+  {
+    "regex": "^Import from (.+)$",
+    "replacement": "从 $1 导入"
+  },
+  {
+    "regex": "^Authorize in (.+)$",
+    "replacement": "在 $1 中授权"
+  },
+  {
+    "regex": "^Choose what to bring over from (.+?)\\. Your existing setup won't be affected\\.$",
+    "replacement": "请选择要从 $1 导入的内容，您现有的配置不会受到影响。"
+  },
+  {
+    "regex": "^Detected setup that can be added to (.+)$",
+    "replacement": "检测到可添加至 $1 的配置"
+  },
+  {
+    "regex": "^Display language was automatically set to (.+?) based on your system settings\\.$",
+    "replacement": "已根据系统设置将显示语言自动设为 $1。"
+  },
+  {
+    "regex": "^Allowed host \"(.+?)\" must be an exact DNS hostname \\(for example, api\\.example\\.com\\)\\.$",
+    "replacement": "允许的主机“$1”必须是确切的 DNS 主机名（例如 api.example.com）。"
+  },
+  {
+    "regex": "^Wildcard host \"(.+?)\" is not supported\\. Enter exact DNS hostnames \\(for example, api\\.example\\.com\\)\\.$",
+    "replacement": "不支持通配符主机“$1”。请输入确切的 DNS 主机名（例如 api.example.com）。"
+  },
+  {
+    "regex": "^Open (.+?)\\? Terminal hyperlinks can point to a different address than the displayed text\\.$",
+    "replacement": "确定打开 $1 吗？终端超链接可能指向与显示文本不同的地址。"
+  },
+  {
+    "regex": "^This workspace is managed by the (.+?) automation and can only be deleted by deleting that automation\\.$",
+    "replacement": "此工作区由自动化任务“$1”管理，只能通过删除该自动化任务来删除。"
+  },
+  {
+    "regex": "^This project is managed by the (.+?) automation and can only be deleted by deleting that automation\\.$",
+    "replacement": "此项目由自动化任务“$1”管理，只能通过删除该自动化任务来删除。"
+  },
+  {
+    "regex": "^Run of \"(.+?)\" failed\\.$",
+    "replacement": "“$1”运行失败。"
+  },
+  {
+    "regex": "^Stop all (\\d+) items?$",
+    "replacement": "停止全部 $1 项"
+  },
+  {
+    "regex": "^Imported (\\d+) items?\\.$",
+    "replacement": "已导入 $1 项。"
+  },
+  {
+    "regex": "^Plugins \\((\\d+)\\)$",
+    "replacement": "插件 ($1)"
+  },
+  {
+    "regex": "^Subagents \\((\\d+)\\)$",
+    "replacement": "子智能体 ($1)"
+  },
+  {
+    "regex": "^Chat sessions \\((\\d+)\\)$",
+    "replacement": "聊天会话 ($1)"
+  },
+  {
+    "regex": "^Rules \\((\\d+)\\)$",
+    "replacement": "规则 ($1)"
+  },
+  {
+    "regex": "^Prompts \\((\\d+)\\)$",
+    "replacement": "提示词 ($1)"
+  },
+  {
+    "regex": "^Skills \\((\\d+)\\)$",
+    "replacement": "技能 ($1)"
+  },
+  {
+    "regex": "^Commands \\((\\d+)\\)$",
+    "replacement": "命令 ($1)"
+  },
+  {
+    "regex": "^MCP servers \\((\\d+)\\)$",
+    "replacement": "MCP 服务器 ($1)"
+  },
+  {
+    "regex": "^Tools & setup \\((\\d+)\\)$",
+    "replacement": "工具与配置 ($1)"
+  },
+  {
+    "regex": "^View all (\\d+) comments$",
+    "replacement": "查看全部 $1 条评论"
+  },
+  {
+    "regex": "^View (\\d+) comment$",
+    "replacement": "查看 $1 条评论"
+  },
+  {
+    "regex": "^Agent note \\(unverified\\):\\s*(.+)$",
+    "replacement": "智能体备注（未验证）：$1"
+  },
+  {
+    "regex": "^Subagent:\\s*(.+)$",
+    "replacement": "子智能体：$1"
+  },
+  {
+    "regex": "^Environment:\\s*(.+)$",
+    "replacement": "环境：$1"
+  },
+  {
+    "regex": "^New (.+?) Workspace$",
+    "replacement": "新建 $1 工作区"
   }
 ]
